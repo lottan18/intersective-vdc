@@ -1,0 +1,22 @@
+name = "IntersectiveLean"
+version = "0.4.0"
+defaultTargets = ["Intersective"]
+allowNonModules = true
+restoreAllArtifacts = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "dededb26c6db71b8847698487a26eecb6cfa095f"
+
+[[lean_lib]]
+name = "Squares"
+
+[[lean_lib]]
+name = "ExternalPNT"
+
+[[lean_lib]]
+name = "Extended"
+
+[[lean_lib]]
+name = "Intersective"

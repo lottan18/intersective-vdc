@@ -1,0 +1,329 @@
+Imported 356 project modules.
+Passed. Audited 4951 declarations, including 4151 theorem declarations, in 353 modules with declarations.
+def Intersective.Counting.IsIntersective : Polynomial ℤ → Prop :=
+fun f => ∀ (q : ℕ), 0 < q → ∃ n, ↑q ∣ Polynomial.eval n f
+def Intersective.values : Polynomial ℤ → Set ℤ :=
+fun h => {z | z ≠ 0 ∧ ∃ n, 0 < n ∧ Polynomial.eval (↑n) h = z}
+def Intersective.freqs : Set ℤ → ℕ → Finset ℕ :=
+fun F N => {m ∈ Finset.Icc 1 N | ↑m ∈ F ∨ -↑m ∈ F}
+def Intersective.Witness : Set ℤ → ℕ → ℝ → (ℕ → ℝ) → Prop :=
+fun F N a₀ a =>
+  (∀ (x : ℝ), 0 ≤ Intersective.cosineSum (Intersective.freqs F N) id a a₀ x) ∧
+    Intersective.cosineSum (Intersective.freqs F N) id a a₀ 0 = 1
+def Intersective.delta : Set ℤ → ℕ → ℝ :=
+fun F N => sInf {c | ∃ a, Intersective.Witness F N c a}
+def Intersective.D : Set ℤ → ℕ → ℕ :=
+fun F N => (Intersective.candidates F N).sup Finset.card
+def Intersective.QuasiBound : Polynomial ℤ → Prop :=
+fun h =>
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        Intersective.delta (Intersective.values h) N ≤
+          Real.exp (-c * Real.log ↑N ^ (1 / (↑h.natDegree * (↑h.natDegree - 1))))
+def Intersective.quasiX : Polynomial ℤ → ℕ → ℝ :=
+fun h N => (↑N / (2 * ↑h.leadingCoeff)) ^ (1 / ↑h.natDegree)
+def Intersective.quasiH : ℕ → ℝ → ℝ → ℝ :=
+fun k X L => X / L ^ (2 / ↑k)
+def Intersective.quasiV : ℕ → ℝ → ℝ :=
+fun k X => X ^ (1 / (2 * ↑k * (2 * ↑k - 1)))
+def Intersective.quasiMajorArc : Polynomial ℤ → ℝ → ℝ → Prop :=
+fun h X θ =>
+  ∃ a q,
+    1 ≤ q ∧ a.natAbs.Coprime q ∧ ↑q ≤ ↑h.leadingCoeff * X ^ (2 / 3) ∧ ↑q * |θ - ↑a / ↑q| * X ^ h.natDegree ≤ X ^ (2 / 3)
+def Intersective.quasiQ : ℝ → ℝ → ℝ :=
+fun k L => Real.exp (L ^ (1 / (k - 1)))
+Intersective.quasi_witnesses (h : Polynomial ℤ) (hk : 2 ≤ h.natDegree) (ha : 0 < h.leadingCoeff)
+  (hi : Intersective.Counting.IsIntersective h) :
+  ∃ n₀,
+    1 ≤ n₀ ∧
+      ∃ c₀ c,
+        0 < c₀ ∧
+          0 < c ∧
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              have k := h.natDegree;
+              have X := Intersective.quasiX h N;
+              have V := Intersective.quasiV k X;
+              have H := Intersective.quasiH k X (Real.log ↑N);
+              have σ := c₀ / Real.log ↑N ^ (1 / ↑k);
+              have S := Intersective.quasiB h hi n₀ V σ X H;
+              have ε := Real.exp (-c * Real.log ↑N ^ (1 / (↑k * (↑k - 1))));
+              (S 0).im = 0 ∧
+                0 < (S 0).re ∧
+                  (∀ (θ : ℝ), -ε * (S 0).re ≤ (S θ).re) ∧
+                    ε / (1 + ε) ≤ ε ∧
+                      ∃ w,
+                        (∀ (θ : ℝ),
+                            Intersective.cosineSum (Intersective.freqs (Intersective.values h) N) id w 0 θ = (S θ).re) ∧
+                          have a := fun m => w m / ((1 + ε) * (S 0).re);
+                          Intersective.Witness (Intersective.values h) N (ε / (1 + ε)) a ∧
+                            ∀ (θ : ℝ),
+                              Intersective.cosineSum (Intersective.freqs (Intersective.values h) N) id a (ε / (1 + ε))
+                                  θ =
+                                (ε + (S θ).re / (S 0).re) / (1 + ε)
+Intersective.quasi_upper (h : Polynomial ℤ) (hk : 2 ≤ h.natDegree) (hi : Intersective.Counting.IsIntersective h) :
+  Intersective.QuasiBound h
+Intersective.quasi_differences (h : Polynomial ℤ) (hk : 2 ≤ h.natDegree) (hi : Intersective.Counting.IsIntersective h) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ↑(Intersective.D (Intersective.values h) N) ≤
+          ↑N * Real.exp (-c * Real.log ↑N ^ (1 / (↑h.natDegree * (↑h.natDegree - 1))))
+def TauCeti.GRH : Prop :=
+∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N), TauCeti.DirichletGRH χ
+def TauCeti.DirichletGRH : {N : ℕ} → [NeZero N] → DirichletCharacter ℂ N → Prop :=
+fun {N} [NeZero N] χ => ∀ (s : ℂ), 0 < s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+def Intersective.Shifted.primes : Set ℤ :=
+{z | ∃ p, Nat.Prime p ∧ z = ↑p - 1}
+def Intersective.Shifted.height : ℕ → ℝ :=
+fun N => ↑⌊↑N / Real.log ↑N ^ 2⌋₊
+def Intersective.Shifted.limit : ℝ → ℝ :=
+fun H => H ^ (1 / 7)
+def Intersective.Shifted.Major : ℝ → ℝ → Prop :=
+fun H θ => ∃ a q, 0 < q ∧ a.natAbs.Coprime q ∧ ↑q * (1 + H * |θ - ↑a / ↑q|) ≤ Intersective.Shifted.limit H ^ 2
+Intersective.Shifted.witnesses_of_grh (h : TauCeti.GRH) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    have E := Intersective.Shifted.height N ^ (6 / 7 + ε);
+    ∃ b,
+      Intersective.Witness Intersective.Shifted.primes N (E / (E + (Intersective.Shifted.witnessSum N 0).re)) b ∧
+        ∀ (θ : ℝ),
+          Intersective.cosineSum (Intersective.freqs Intersective.Shifted.primes N) id b
+              (E / (E + (Intersective.Shifted.witnessSum N 0).re)) θ =
+            (E + (Intersective.Shifted.witnessSum N θ).re) / (E + (Intersective.Shifted.witnessSum N 0).re)
+Intersective.shifted_primes (h : TauCeti.GRH) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, Intersective.delta Intersective.Shifted.primes N ≤ ↑N ^ (-(1 / 7) + ε)
+Intersective.shifted_prime_differences (h : TauCeti.GRH) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, ↑(Intersective.D Intersective.Shifted.primes N) ≤ ↑N ^ (6 / 7 + ε)
+'Intersective.critical_vmvt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.bourgainWeyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.chenNechaev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.QuasiRange.complete_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.quasi_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.theorem1_i_of_bad_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.mem_R_iff_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.twoWeights_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.solve_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.wPair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.witnessSum_eq_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.C_eq_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.progressionT_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.progressionT_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.T_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.T_eq_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.group_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.C_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.forced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.explicit_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.bakerHarman_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.smoothed_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.arcs_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.asymptotic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.witnesses_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.shifted_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.shifted_prime_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Intersective.OppositeSeries.{u_1} : {R : Type u_1} →
+  [CommRing R] → Polynomial ℤ → PowerSeries R → PowerSeries R → Prop :=
+fun {R} [CommRing R] h f g =>
+  (Polynomial.aeval (PowerSeries.constantCoeff f)) h = 0 ∧
+    (Polynomial.aeval (PowerSeries.constantCoeff g)) h = 0 ∧
+      (Polynomial.aeval f) h = -(Polynomial.aeval g) h ∧ (Polynomial.aeval f) h ≠ 0
+def Intersective.SeriesSymmetricAt : Polynomial ℤ → (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun h p [Fact (Nat.Prime p)] => ∃ f g, Intersective.OppositeSeries h f g
+def Intersective.SeriesSymmetry : Polynomial ℤ → Prop :=
+fun h => ∃ N, ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], N < p → Intersective.SeriesSymmetricAt h p
+def Intersective.SeriesStrongSymmetry : Polynomial ℤ → Prop :=
+fun h => ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], Intersective.SeriesSymmetricAt h p
+def Intersective.PowerBound : Polynomial ℤ → ℝ → Prop :=
+fun h c => ∃ C, 0 < C ∧ ∀ᶠ (N : ℕ) in Filter.atTop, Intersective.delta (Intersective.values h) N ≤ C * ↑N ^ (-c)
+def Intersective.StrongVdC : Polynomial ℤ → Prop :=
+fun h => ∃ c, 0 < c ∧ Intersective.PowerBound h c
+def Intersective.DiffBound : Polynomial ℤ → ℝ → Prop :=
+fun h c => ∃ C, 0 < C ∧ ∀ᶠ (N : ℕ) in Filter.atTop, ↑(Intersective.D (Intersective.values h) N) ≤ C * ↑N ^ (1 - c)
+def Intersective.Counting.HeightLE : Polynomial ℤ → ℕ → Prop :=
+fun f H => ∀ (i : ℕ), (f.coeff i).natAbs ≤ H
+def Intersective.Counting.IsSimple : Polynomial ℤ → Prop :=
+fun f => (Polynomial.map (Int.castRingHom ℂ) f).Separable
+def Intersective.Counting.family : ℕ → ℕ → Finset (Polynomial ℤ) :=
+fun k H => {f ∈ Intersective.Counting.box k H | f.natDegree = k ∧ Intersective.Counting.IsIntersective f}
+def Intersective.Counting.simpleFamily : ℕ → ℕ → Finset (Polynomial ℤ) :=
+fun k H => Finset.filter Intersective.Counting.IsSimple (Intersective.Counting.family k H)
+def Intersective.Shifted.wPair : {v : ℕ} → ZMod v × ZMod v → ℝ :=
+fun {v} r => Intersective.Shifted.pairWeight v (r.1 - 1)
+def Intersective.Shifted.total : ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun V l d => ∑ v ∈ Finset.Icc 1 V with d ∣ v, l v
+Intersective.Paper.theorem_1 {h : Polynomial ℤ} (hk : 2 ≤ h.natDegree) (hi : Intersective.Counting.IsIntersective h) :
+  ∃ c C A B,
+    0 < c ∧
+      0 < C ∧
+        0 < A ∧
+          0 < B ∧
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              (¬Intersective.SeriesSymmetry h →
+                  Real.exp (-C * Real.log ↑N ^ (2 / 3)) ≤ Intersective.delta (Intersective.values h) N ∧
+                    Intersective.delta (Intersective.values h) N ≤
+                      Real.exp (-c * Real.log ↑N ^ (1 / (↑h.natDegree * (↑h.natDegree - 1))))) ∧
+                (Intersective.SeriesSymmetry h →
+                  A * ↑N ^ (-1 / ↑h.natDegree) ≤ Intersective.delta (Intersective.values h) N ∧
+                    Intersective.delta (Intersective.values h) N ≤ B * ↑N ^ (-c))
+Intersective.Paper.theorem_2 {h : Polynomial ℤ} (hk : 2 ≤ h.natDegree) (hs : Intersective.SeriesStrongSymmetry h) :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        Intersective.delta (Intersective.values h) N ≤ A * ↑N ^ (-(1 / (32 * ↑h.natDegree ^ 4)))
+Intersective.Paper.corollary_1_1 {h : Polynomial ℤ} (hk : 2 ≤ h.natDegree) (hi : Intersective.Counting.IsIntersective h)
+  (hs : (Polynomial.map (Int.castRingHom ℂ) h).Separable) :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        Intersective.delta (Intersective.values h) N ≤ A * ↑N ^ (-(1 / (32 * ↑h.natDegree ^ 4)))
+Intersective.Paper.theorem_3 (k : ℕ) (hk : 2 ≤ k) :
+  (fun H =>
+      ↑(Intersective.Counting.simpleFamily k ⌊H⌋₊).card / ↑(Intersective.Counting.family k ⌊H⌋₊).card -
+        1) =O[Filter.atTop]
+    fun H => 1 / H
+Intersective.Paper.theorem_4 {h : Polynomial ℤ} (hd : h.natDegree = 3) (hi : Intersective.Counting.IsIntersective h) :
+  ∃ c, 0 < c ∧ ∃ A, 0 < A ∧ ∀ᶠ (N : ℕ) in Filter.atTop, Intersective.delta (Intersective.values h) N ≤ A * ↑N ^ (-c)
+Intersective.Paper.theorem_5 (h : TauCeti.GRH) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, Intersective.delta {z | ∃ p, Nat.Prime p ∧ z = ↑p - 1} N ≤ ↑N ^ (-(1 / 7) + ε)
+Intersective.Paper.theorem_6 :
+  ∃ c,
+    0 < c ∧ ∀ (N : ℕ), 1 ≤ N → c / (√↑N * Real.log (2 * ↑N)) ≤ Intersective.delta {z | ∃ p, Nat.Prime p ∧ z = ↑p - 1} N
+Intersective.Paper.corollary_1_2 {h : Polynomial ℤ} (hk : 2 ≤ h.natDegree)
+  (hi : Intersective.Counting.IsIntersective h) :
+  (Intersective.SeriesSymmetry h → ∃ c, 0 < c ∧ Intersective.DiffBound h c) ∧
+    (Intersective.SeriesStrongSymmetry h → Intersective.DiffBound h (1 / (32 * ↑h.natDegree ^ 4))) ∧
+      (h.natDegree = 3 → ∃ c, 0 < c ∧ Intersective.DiffBound h c)
+Intersective.Paper.corollary_1_2_iv (h : TauCeti.GRH) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, ↑(Intersective.D {z | ∃ p, Nat.Prime p ∧ z = ↑p - 1} N) ≤ ↑N ^ (6 / 7 + ε)
+Intersective.strong_vdc_characterization {h : Polynomial ℤ} (hk : 0 < h.natDegree) :
+  Intersective.StrongVdC h ↔ Intersective.Counting.IsIntersective h ∧ Intersective.SeriesSymmetry h
+Intersective.strong_vdc_characterization_all {h : Polynomial ℤ} (hk : 0 < h.natDegree) :
+  Intersective.StrongFor (Intersective.allValues h) ↔
+    Intersective.Counting.IsIntersective h ∧ Intersective.SeriesSymmetry h
+Intersective.van_der_corput_iff {h : Polynomial ℤ} (hk : 0 < h.natDegree) :
+  Intersective.VanDerCorput (Intersective.values h) ↔ Intersective.Counting.IsIntersective h
+Intersective.van_der_corput_iff_all {h : Polynomial ℤ} (hk : 0 < h.natDegree) :
+  Intersective.VanDerCorput (Intersective.allValues h) ↔ Intersective.Counting.IsIntersective h
+Intersective.almost_all_savings (k : ℕ) (hk : 2 ≤ k) :
+  (fun H =>
+      Intersective.Counting.exceptionalProportion k ⌊H⌋₊ fun h =>
+        Intersective.PowerBound h (Intersective.strongExponent k) ∧
+          Intersective.DiffBound h (Intersective.strongExponent k)) =O[Filter.atTop]
+    fun H => 1 / H
+'Intersective.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.corollary_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.theorem_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.theorem_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.theorem_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paper.corollary_1_2_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.strong_vdc_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.strong_vdc_characterization_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.van_der_corput_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.van_der_corput_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.almost_all_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.vdc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Intersective.good_prime_characterization {h : Polynomial ℤ} (hn : h ≠ 0) :
+  ∀ᶠ (p : ℕ) in Filter.atTop,
+    ∀ [inst : Fact (Nat.Prime p)],
+      [Intersective.SeriesSymmetricAt h p, Intersective.GoodPrime.LeadingPair h p IsUnit,
+          Intersective.GoodPrime.ResidueTriple h p,
+          ∃ x ∈ Intersective.firstDigits h p, -x ∈ Intersective.firstDigits h p].TFAE
+Intersective.GoodPrime.nonzero_pair {h : Polynomial ℤ} {p : ℕ} [Fact (Nat.Prime p)]
+  (hs : Intersective.SeriesSymmetricAt h p) : Intersective.GoodPrime.LeadingPair h p fun x => x ≠ 0
+'Intersective.good_prime_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.GoodPrime.nonzero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.four_formulations_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Galois.common_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Galois.bad_prime_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Galois.bad_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.cubic_three_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.CubePairs.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Examples.square_no_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SeriesSymmetricAt.oppositeValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SquareDilation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SquareDilation.five_le_V_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.DirectCube.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SectionFive.proposition_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SectionFive.prime_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SectionFive.star_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.SectionFive.lemma_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.CompleteProduct.prime_completeproduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.WeightedProgressions.Classes.multiplicative_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Intersective.quasiT_single_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.schmidt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.series_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.pair_average_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.power_arc_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.symmetry_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.shifted_lower_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.failure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.strong_vdc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.failure_delta_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.S1_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.T_prod_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.forced_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.forced_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.T_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.C_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.C_eq_Cstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.lemma_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.B_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.C_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.principal_divisor_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.residue_error_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.class_error_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.least_normalized_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Shifted.minimum_witnesses_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paired.ordered_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paired.RowPairs.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paired.RowPairs.BH_eq_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Paired.RowPairs.C_eq_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersective.Comparison.cubic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Intersective.Paper.theorem_1 uses [Intersective.quasi_upper,
+ Intersective.quasiT_single_factorization,
+ Intersective.critical_vmvt,
+ Intersective.chenNechaev,
+ Intersective.Galois.bad_density,
+ Intersective.sharp_lower,
+ Intersective.Sharp.total_loss,
+ Intersective.Sharp.global_atom,
+ Intersective.symmetry_bounds,
+ Intersective.pair_average_estimate]
+Intersective.Paper.theorem_2 uses [Intersective.schmidt_bound,
+ Intersective.pair_average_estimate,
+ MvPolynomial.norm_sum_phase_of_isAbsolutelyIrreducible]
+Intersective.Paper.theorem_3 uses [Intersective.Counting.theorem3_real]
+Intersective.Paper.theorem_4 uses [Intersective.cubic_upper,
+ Intersective.squarefree_series_strong,
+ Intersective.intersective_cubic_paths,
+ Intersective.theorem1_ii]
+Intersective.Paper.theorem_5 uses [Intersective.Shifted.bakerHarman_of_grh,
+ Intersective.Shifted.residue_error_sq,
+ Intersective.Shifted.class_error_sq,
+ Intersective.Shifted.principal_divisor_estimate,
+ Intersective.Shifted.T_prod_progressions,
+ Intersective.Shifted.least_normalized_sum]
+Intersective.Paper.theorem_6 uses [Intersective.shifted_lower_explicit,
+ Intersective.Shifted.shifted_arithmetic,
+ Intersective.Shifted.farey_sep,
+ Intersective.Shifted.sfDenoms_card,
+ Intersective.WitnessFourier.convolution,
+ Intersective.sharp_coefficient,
+ Intersective.shiftKernel_sum_le,
+ Intersective.shift_numeric]
+Intersective.Paper.corollary_1_1 uses [Intersective.Paper.theorem_2, Intersective.squarefree_series_strong]
+Intersective.Paper.corollary_1_2 uses [Intersective.polynomial_differences, Intersective.vdc_bound]
+Intersective.Paper.corollary_1_2_iv uses [Intersective.shifted_prime_differences, Intersective.vdc_bound]

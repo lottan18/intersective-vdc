@@ -1,0 +1,10 @@
+.lake/
+.DS_Store
+__pycache__/
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
