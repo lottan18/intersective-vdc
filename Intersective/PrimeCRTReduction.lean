@@ -101,7 +101,7 @@ theorem weighted_char_error (hq : 0 < q) (hd : Squarefree d)
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (hχ χ) (norm_nonneg _)
 
-/-- Equation (sp-reduction). Apply with
+/-- Appendix B, equation (9), with the modulus lcm(d,q). Apply with
 F(n) = Λ′(n) exp(−n/H) e((n−1)η) and I = I(η). -/
 theorem char_reduction (hq : 0 < q) (hd : Squarefree d)
     (N : ℕ) (F : ℕ → ℂ) (I : ℂ) (E : ℝ) (hE : 0 ≤ E)

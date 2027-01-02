@@ -4,10 +4,10 @@ import Intersective.PairDefs
 import Mathlib.Algebra.Polynomial.Taylor
 
 /-!
-## §7, Case 4. The nonsingular pairs modulo p
+## §7. The nonsingular pairs modulo p at j = 1
 
 Each pair yields conjugate sums. Only the modulus p survives, where
-the average is the finite-field average in Appendix F times p.
+the average is the finite-field average in Appendix E times p.
 -/
 noncomputable section
 open Polynomial Finset
@@ -76,7 +76,7 @@ theorem case_four_sum {h : ℤ[X]} {r a : ℤ_[p]}
   · rw [ite_eq_left le_rfl, ite_eq_left rfl, pow_one, char_mod_one, map_mul, reduce_aeval]
   · rw [ite_eq_right hlt.not_ge, ite_eq_right hlt.ne']
 
-/-- The averaged first sum in Case 4; nonemptiness and cancellation
+/-- The averaged first sum for the pair curve. Nonemptiness and cancellation
 in the remaining finite-field average are separate questions. -/
 theorem case_four_average (h : ℤ[X]) {a : ℤ_[p]} (ha : IsUnit a) (m : ℕ) (hm : 1 ≤ m) :
     let H := h.map (algebraMap ℤ (ZMod p))

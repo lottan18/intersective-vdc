@@ -1,7 +1,7 @@
 import Intersective.GaloisReduction
 import Intersective.SeriesConverse
 
-/-! # Proposition G.1 in the power series notation of the introduction -/
+/-! # Detecting symmetry in the power series notation of the introduction -/
 noncomputable section
 open Filter Polynomial
 namespace Intersective.Galois
@@ -50,9 +50,9 @@ theorem solvable_closure {h : ℤ[X]} (hk : 0 < h.natDegree) : Solvable h Closur
     aeval z (hasseDeriv r h)) (show 0 < r from (Finset.mem_Icc.mp hr).1)
   exact ⟨r,hr,r,hr,z,z,t,hu,hu,by rw [Nat.gcd_self]; exact ht⟩
 
-/-- The polynomial of Proposition G.1 is nonconstant, monic, and has
+/-- The polynomial detecting symmetry is nonconstant, monic, and has
 distinct complex roots. The equivalent conditions use the series in (1.2). -/
-theorem proposition_G1 {h : ℤ[X]} (hk : 0 < h.natDegree) :
+theorem series_detector_exists {h : ℤ[X]} (hk : 0 < h.natDegree) :
     ∃ f : ℤ[X], 0 < f.natDegree ∧ f.Monic ∧ (f.aroots ℂ).Nodup ∧
       ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], SeriesSymmetricAt h p ↔ HasRootMod f p := by
   have hn : h ≠ 0 := by rintro rfl; simp at hk

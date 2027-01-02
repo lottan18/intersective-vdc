@@ -1,14 +1,14 @@
 import Intersective.ProgressionArcs
 import Intersective.CircleMinimum
 
-/-! # Proposition 5.3 with arbitrary weights
+/-! # Proposition 4.3 with arbitrary weights
 
 The maximum is attained at a reduced fraction in the major arcs.
 The constant added to the polynomial is the least allowable E.
 -/
 noncomputable section
 open Real Polynomial Filter Finset
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 theorem pointwise {S : Finset (ℕ × ℕ)} {C : ℕ × ℕ → ℂ} {A E P₀ Pθ : ℝ}
     (hq : ∀ i ∈ S, 0 < i.2) (hA : 0 < A) (h0 : 0 < P₀)
@@ -28,7 +28,7 @@ theorem pointwise {S : Finset (ℕ × ℕ)} {C : ℕ × ℕ → ℂ} {A E P₀ P
 
 /-- The same weights occur in the trigonometric polynomial P and
 the complete sum C. The step bound M is fixed before N. -/
-theorem proposition_5_3 {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
+theorem proposition_4_3 {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     (ha : 0 < h.leadingCoeff) (hM : 0 < M) :
     ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ N : ℕ in atTop,
       let X := quasiX h N
@@ -73,4 +73,4 @@ theorem proposition_5_3 {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
   apply (div_le_iff₀ (add_pos_of_nonneg_of_pos hE0 hp)).mpr
   exact ht.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hE0) hcost)
 
-end Intersective.SectionFive
+end Intersective.SectionFour

@@ -2,7 +2,7 @@ import Intersective.Pairs
 import Intersective.SeriesCoordinates
 
 /-!
-# Appendix F. Application to the pair curve
+# Appendix E. Application to the pair curve
 
 For each first coordinate there is a point off the curve, since the
 polynomial in the second coordinate has positive degree less than p.

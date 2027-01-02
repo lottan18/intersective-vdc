@@ -2,9 +2,9 @@ import Intersective.PairCurves
 
 /-! # Appendices D and E. Counting pairs and bounding their average
 
-The external estimates are parameters. The first is the plane-curve
-estimate of Schmidt as stated in Appendix E. The second is the explicit
-Chalk–Smith estimate of Appendix F.
+The external estimates are parameters. The first is the affine Weil
+bound in Theorem D.1. The second is a version of the Chalk–Smith
+estimate in Theorem E.1.
 -/
 
 open Finset Polynomial Real
@@ -87,7 +87,7 @@ theorem allPairs_bound (bombieri : ChalkSmithBound) (hd : h.derivative ≠ 0)
   have hm := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   nlinarith [Nat.cast_nonneg (α := ℝ) (pairCurve h).totalDegree]
 
-/-- Appendix F. The explicit bound for the normalized sum. -/
+/-- Appendix E. An explicit bound for the normalized sum. -/
 theorem pairAverage_bound (bombieri : ChalkSmithBound) (hd : h.derivative ≠ 0)
     (hk : h.natDegree ≤ k) {a : ZMod p} (ha : a ≠ 0) :
     ‖pairAverage h a‖ ≤ 6 * (k : ℝ)^2 * √p / (pairSet h).card := by

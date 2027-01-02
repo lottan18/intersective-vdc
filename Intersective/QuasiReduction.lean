@@ -1,7 +1,7 @@
 import Intersective.Progression
 import Intersective.Jet
 
-/-! # Section 6. Local complete sums on a progression
+/-! # Section 5. Local complete sums on a progression
 
 We identify the sum on a progression with the one at its p-adic center,
 then extract a common power of p from the phase.

@@ -1,7 +1,7 @@
 import Intersective.CircleMinimum
 import Intersective.ValueCount
 
-/-! # Sections 5 and 6. Normalization and the quasipolynomial upper bound
+/-! # Sections 4 and 5. Normalization and the quasipolynomial upper bound
 
 The analytic and arithmetic inputs are isolated in QuasiInputs.
 All complete sums here are divided by their denominator q.
@@ -52,7 +52,7 @@ theorem normalized_delta (F : Set ℤ) (N : ℕ) (b : ℕ → ℝ) (ε : ℝ)
     (hb : ∀ x, -ε * cosineSum (freqs F N) id b 0 0 ≤ cosineSum (freqs F N) id b 0 x) :
     delta F N ≤ ε := by
   let P := cosineSum (freqs F N) id b 0
-  obtain ⟨E,hE,hw,-⟩ := SectionFive.witness_minimum F N b h0
+  obtain ⟨E,hE,hw,-⟩ := SectionFour.witness_minimum F N b h0
   have hmax : E ≤ ε * P 0 :=
     hE.2 ⟨mul_nonneg hε h0.le,fun θ => by rw [← neg_mul]; exact hb θ⟩
   have hmin : 0 ≤ E := hE.1.1
@@ -62,7 +62,7 @@ theorem normalized_delta (F : Set ℤ) (N : ℕ) (b : ℕ → ℝ) (ε : ℝ)
 
 /-- Minor arc estimate or major arc approximation at a given point.
 On a major arc C and Cstar denote the normalized complete sums, J the
-integral, and z the point in the closed sector furnished by §6. -/
+integral, and z the point in the closed sector furnished by §5. -/
 def QuasiArc (A E Verror Qerror B₀ Bx : ℝ) : Prop :=
   -(A * E) * B₀ ≤ Bx ∨
     ∃ C Cstar J z : ℂ,

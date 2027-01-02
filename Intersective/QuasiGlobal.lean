@@ -1,6 +1,6 @@
 import Intersective.SectorProduct
 
-/-! Section 6. Passage from the prime-power estimates to the sector
+/-! Section 5. Passage from the prime-power estimates to the sector
 estimate, with the split at q = Q. All logarithms are natural. -/
 open Real Finset
 noncomputable section
@@ -18,7 +18,7 @@ theorem logQ_power {k L : ℝ} (hk : 2 ≤ k) (hL : 0 < L) :
   field_simp
 
 /-- Small denominators. The sum of local angle bounds is at most
-2 A c₀ times the explicit constant in Appendix B.1. -/
+2 A c₀ times the constant in the prime sum estimate used in Lemma 5.1. -/
 theorem small_denominator {q k : ℕ} (hq : 0 < q) (hk : 2 ≤ k)
     {A L c₀ : ℝ} (hA : 0 ≤ A) (hL : 1 ≤ L) (hc : 0 < c₀)
     (hcu : c₀ ≤ 1/(4*(k:ℝ))) (hsmall : 2 * A * chebConstant * c₀ ≤ π/4)

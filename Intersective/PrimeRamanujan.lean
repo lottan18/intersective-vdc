@@ -1,7 +1,7 @@
 import Intersective.PrimeResidues
 import TauCeti.NumberTheory.CircleMethod.RamanujanSum
 
-/-! # Section 10.1. The complete sum on a single progression
+/-! # Section 11. The complete sum on a single progression
 
 The two cases for a prime denominator arise already for arbitrary q
 coprime to v or dividing v. In the first case the change of variable

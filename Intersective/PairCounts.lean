@@ -1,6 +1,6 @@
 import Intersective.PairDefs
 
-/-! # Appendix E. Removing the critical coordinates -/
+/-! # Appendix D. Removing the critical coordinates -/
 
 open Finset Polynomial
 open scoped ComplexConjugate

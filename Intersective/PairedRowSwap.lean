@@ -2,7 +2,7 @@ import Intersective.PairedRowCount
 import Intersective.WeightedProgressionsRows
 
 /-!
-# Section 7.1. The two CRT rows
+# Section 7. The two CRT rows
 
 Reversing any set of columns is an involution of the index set. We
 reverse every column to form the second row of the chosen pair.
@@ -74,7 +74,7 @@ theorem step_bounds (g : Growth k F) :
   obtain ⟨M,hM,hu⟩ := step_bound g
   exact ⟨M,hM,fun {_} hv _ => ⟨hu hv _,hu hv _⟩⟩
 
-/-- Equation (7.1) for a reduced numerator represented by a natural number. -/
+/-- Conjugacy (7.1) and (8.1) for a reduced numerator represented by a natural number. -/
 theorem conjugate_nat (g : Growth k F) (i : RowChoice F v) {p : ℕ} [Fact p.Prime]
     (hp : p ∈ v.primeFactors) (hb : p ∉ B) {a m : ℕ} (hm : 0 < m)
     (ha : a.Coprime (p^m)) :
@@ -84,7 +84,7 @@ theorem conjugate_nat (g : Growth k F) (i : RowChoice F v) {p : ℕ} [Fact p.Pri
   simp only [center,exponent,entry,dite_eq_left hp,other]
   exact (R.exchange (v := v) ⟨p,hp⟩).conjugate hb _ a m hm ha
 
-/-- Equation (7.1) on the two global progressions for any integer numerator. -/
+/-- Conjugacy (7.1) and (8.1) on the two global progressions for any integer numerator. -/
 theorem conjugate (g : Growth k F) (hv : 0 < v) (i : RowChoice F v)
     {p : ℕ} [hp : Fact p.Prime] (hd : p ∣ v) (hb : p ∉ B)
     {a : ℤ} {m : ℕ} (hm : 0 < m) (ha : a.natAbs.Coprime (p^m)) :

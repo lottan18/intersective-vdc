@@ -1,7 +1,7 @@
 import Intersective.PairedLocalPairs
 import Intersective.PairedLocalWeil
 
-/-! # The one possibly exceptional average in (7.11) -/
+/-! # The one possibly exceptional average in (7.2) and (8.2) -/
 
 noncomputable section
 open Polynomial Finset
@@ -57,8 +57,8 @@ theorem threshold_succ (n : ℕ) : D.threshold (n+1) = D.threshold n + D.k*D.l :
   unfold threshold
   ring
 
-/-- Equation (7.6) gives the monomial phase when m is one above the
-threshold. The numerator is the reduction of a times the unit part of c. -/
+/-- When m is one above the threshold, the phase is a monomial.
+The numerator is the reduction of a times the unit part of c. -/
 theorem at_transition {n a m : ℕ} (hn : 0 < n + D.e) (ha : IsUnit (a : ℤ_[p]))
     (hl : h.natDegree < p) (hm : m = D.threshold n + 1) :
     ∃ b : ZMod p, b ≠ 0 ∧

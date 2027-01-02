@@ -2,10 +2,10 @@ import Intersective.QuasiUpperDefs
 import Intersective.QuasiCRTResidue
 
 /-!
-# Section 4. Grouping dilations at a prime denominator
+# Section 3. Grouping dilations at a prime denominator
 
 The calculation works unchanged for the progressions through the roots in
-Section 6. When p exceeds the cutoff the complete sum is independent of
+Section 5. When p exceeds the cutoff the complete sum is independent of
 all choices of weights that sum to one.
 -/
 noncomputable section

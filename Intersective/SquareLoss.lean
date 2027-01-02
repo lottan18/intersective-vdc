@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Sqrt
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
-/-! # The last estimate in §10
+/-! # The final estimate for the square lower bound
 
 Here X = ⌊√N⌋, y = 4 log X, s = log (2X), and K is the cardinality of the
 set of selected primes. We bound the ratio K s by y² and absorb the factor

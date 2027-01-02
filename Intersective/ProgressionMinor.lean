@@ -9,7 +9,7 @@ V^(1+k/(k−1)). This is precisely X^(1/(2k(k−1))) at the paper's cutoff.
 -/
 noncomputable section
 open Filter Polynomial Finset Real
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 private theorem minor_scale {k : ℕ} (hk : 2 ≤ k) {X H : ℝ} (hX : 1 ≤ X)
     (hH : X^(1 - 1/(48*(k:ℝ)^2)) ≤ H) :
@@ -51,7 +51,7 @@ private theorem small_step {k : ℕ} (hk : 2 ≤ k) {M X : ℝ} (hM : 0 < M)
   exact (mul_le_mul hm hv (by unfold quasiV; positivity) (by positivity)).trans_eq
     (Real.mul_self_sqrt hx)
 
-/-- Lemma 5.2 for the full sum in (5.2). -/
+/-- Lemma 4.2 for the full sum in (4.2). -/
 theorem minor_average {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     (ha : 0 < h.leadingCoeff) (hb : BourgainWeyl h.natDegree) (hM : 0 < M) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ N : ℕ in atTop, ∀ {b θ : ℝ} {n₀ : ℕ} {F : Family} {w : ℕ → ℝ},
@@ -103,4 +103,4 @@ theorem minor_average {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
   exact (mul_le_mul_of_nonneg_left he (show 0 ≤ B * L by positivity)).trans_eq
     (by unfold K; ring)
 
-end Intersective.SectionFive
+end Intersective.SectionFour

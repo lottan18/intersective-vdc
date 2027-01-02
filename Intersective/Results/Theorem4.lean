@@ -1,14 +1,14 @@
-import Intersective.PowerUpper
+import Extended.ShiftedPrimes
 
-/-! # Theorem 4 · Every intersective cubic is strongly van der Corput (§8) -/
+/-! # Theorem 4 · The shifted-prime upper bound under GRH (§11) -/
 noncomputable section
 open Filter Polynomial Real
 open scoped Classical
 namespace Intersective.Paper
 
-theorem theorem_4 {h : ℤ[X]} (hd : h.natDegree = 3) (hi : Counting.IsIntersective h) :
-    ∃ c : ℝ, 0 < c ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ N : ℕ in atTop,
-      delta (values h) N ≤ A * (N:ℝ)^(-c) :=
-  cubic_upper hd hi
+theorem theorem_4 (h : TauCeti.GRH) (ε : ℝ) (he : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, delta {z | ∃ p : ℕ, p.Prime ∧ z = (p : ℤ)-1} N ≤
+      (N:ℝ)^(-(1/7:ℝ)+ε) :=
+  shifted_primes h ε he
 
 end Intersective.Paper

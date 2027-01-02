@@ -3,7 +3,7 @@ import Intersective.PowerCircle
 import Intersective.PrimeSums
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
-/-! Sections 6–7. Products over distinct prime factors.
+/-! Sections 5 and 7. Products over distinct prime factors.
 Angles are added before reducing modulo 2π. This avoids any choice of
 a branch for the argument of a product. -/
 noncomputable section

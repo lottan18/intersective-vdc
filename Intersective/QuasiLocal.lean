@@ -2,7 +2,7 @@ import Intersective.CompleteProduct
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-/-! # Section 6. Local estimates for the quasipolynomial upper bound
+/-! # Section 5. Local estimates for the quasipolynomial upper bound
 
 The analytic input is the Chen–Nechaev estimate for each of the reduced
 complete sums. We keep its constant C explicit. The cutoff J may be zero.
@@ -237,7 +237,7 @@ theorem relative_factor {σ : ℝ} (hσ : 0 ≤ σ) (hu : σ ≤ 1/(4*k)) :
     (by positivity : 0 ≤ (1 - (p : ℝ)^(-σ)) / (p : ℝ)^m)).trans ?_
   exact le_of_eq (by field_simp)
 
-/-- Equation (relative) of Section 6. -/
+/-- The relative error estimate (5.5). -/
 theorem relative {σ : ℝ} (hσ : 0 ≤ σ) (hu : σ ≤ 1/(4*k)) :
     ‖quasiStar p J S σ / (((p : ℝ)^((m : ℝ) - σ * J) : ℝ) : ℂ) - 1‖ ≤
       quasiA k C * σ * log p * (p : ℝ)^(σ - 1/k) := by
@@ -323,7 +323,7 @@ variable {ι : Type*} (P : ι → ℕ) (T : ι → ℕ → ℂ) (i : ι)
   {k C : ℝ} {m J K : ℕ} (h : QuasiLocal k C (P i) m J (T i)) (hJ : J ≤ K)
 include h hJ
 
-/-- Identify the factor from Section 5 with the complete sum in Section 6.
+/-- Identify the factor from Section 4 with the complete sum in Section 5.
 The common truncation index K can exceed the local cutoff J. -/
 theorem localTerm_sum (σ : ℝ) :
     (∑ j : Fin (K+1), CompleteProduct.localTerm P T (fun d => (d : ℝ)^(-σ)) K i j) =

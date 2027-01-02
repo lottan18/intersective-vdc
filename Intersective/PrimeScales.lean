@@ -1,6 +1,6 @@
 import Intersective.PrimeParameters
 
-/-! # The relation between N, H and V in Section 10.1 -/
+/-! # The relation between N, H and V in Section 11 -/
 
 noncomputable section
 open Finset Filter Real

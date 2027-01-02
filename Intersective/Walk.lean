@@ -1,6 +1,6 @@
 import Intersective.Product
 
-/-! The uniform jump, its Poisson mixture and the independent walks in §§10–12.
+/-! The uniform jump, its Poisson mixture and the independent walks in §10.
 Coordinates in ZMod p represent a/p in the circle. -/
 open Finset Real Squares.LowerAnalytic Squares.LowerBound
 noncomputable section

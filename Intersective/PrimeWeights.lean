@@ -2,7 +2,7 @@ import Intersective.DivisorWeights
 import Intersective.PrimeCRTDefs
 
 /-!
-# Section 10.1. Divisor weights and exact cancellation
+# Section 11. Divisor weights and exact cancellation
 
 The coefficients are signed. The same coefficient system acts on every
 squarefree denominator. The local functions below can also be applied to

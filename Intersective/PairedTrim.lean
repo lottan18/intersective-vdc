@@ -2,9 +2,9 @@ import Intersective.PairedSector
 import Intersective.PrimeProduct
 import Intersective.QuasiUpperCut
 
-/-! # Section 7. The truncation estimate (7.17)
+/-! # Section 7. Truncating the product using (7.9)
 
-We keep the real cutoff V throughout Lemma 5.5. Only the divisor sums
+We keep the real cutoff V throughout Lemma 4.5. Only the divisor sums
 in v and the finite expansion of the product use integer indices.
 -/
 noncomputable section

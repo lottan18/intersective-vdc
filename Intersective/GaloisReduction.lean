@@ -1,7 +1,7 @@
 import Intersective.GaloisPrimitive
 import Intersective.SeriesGalois
 
-/-! # Proposition G.1. Detection by a polynomial modulo p
+/-! # Detection by a polynomial modulo p for the proof of Lemma 10.3
 
 A root of a monic polynomial over ℚₚ is integral. For sufficiently large
 p, good reduction gives the converse by Hensel lifting. -/
@@ -25,7 +25,7 @@ theorem padic_iff_mod {f : ℤ[X]} (hf : f.Monic) {p : ℕ} [Fact p.Prime]
     obtain ⟨z,_,hz,_⟩ := hg.lift x hx
     exact ⟨algebraMap ℤ_[p] ℚ_[p] z,by rw [SeriesExpansion.aeval_hom,hz,map_zero]⟩
 
-/-- Equation (G.3) outside a fixed finite exceptional set. -/
+/-- For all sufficiently large primes, a root modulo p detects symmetry at p. -/
 theorem detection {h : ℤ[X]} (hn : h ≠ 0) :
     ∃ f : ℤ[X], f.Monic ∧ (f.map (algebraMap ℤ ℚ)).Separable ∧
       ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], SymmetricAt h p ↔ HasRootMod f p := by

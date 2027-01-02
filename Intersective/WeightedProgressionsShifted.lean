@@ -1,9 +1,9 @@
 import Intersective.WeightedProgressionsNormalization
 
 /-!
-# Section 9. The progression proof of the squarefree factorization
+# Section 11. The progression proof of the squarefree factorization
 
-We apply Lemma 5.4 with the weights on the pairs and with the unit
+We apply Lemma 4.4 with the weights on the pairs and with the unit
 condition included in each periodic function. This proves the
 factorization of T directly from the progression formula. The separate
 calculation of the principal coefficient is used only for the appendix.
@@ -61,7 +61,7 @@ theorem T_prime_selected [hp : Fact p.Prime] (hv : Squarefree v) (hd : p ∣ v) 
   rw [T_as_average _ hv,he,Nat.mul_comm v p,Nat.totient_mul_of_dvd hd,Nat.cast_mul]
   field_simp
 
-/-- The product formula used in the proof of Lemma 9.2. -/
+/-- The product formula used in the proof of Lemma 11.2. -/
 theorem T_prod_progressions {a : ℤ} {A : ℕ → ℕ} (hv : Squarefree v) (hq : Squarefree q)
     (hφ : ∀ x : ZMod q, phase a q x =
       ∏ p ∈ q.primeFactors, phase (A p) p (ZMod.cast x)) :

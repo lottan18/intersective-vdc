@@ -1,7 +1,7 @@
 import Intersective.Progression
 import Mathlib.Algebra.Polynomial.Taylor
 
-/-! §7, Cases 2 and 3. Perturbing an expansion with a prescribed
+/-! §§7–8. Perturbing an expansion with a prescribed
 first nonzero coefficient. These identities hold before reduction. -/
 noncomputable section
 open Polynomial

@@ -6,7 +6,7 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-!
-# Appendix F. Projection on a line and summing over components
+# Appendix E. Projection on a line and summing over components
 
 The projection argument follows the line case of PaperLib's
 `AlgebraicGeometry/LangWeilHypersurface/CurveExpSum.lean` (Apache-2.0),

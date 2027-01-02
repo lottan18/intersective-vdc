@@ -3,10 +3,10 @@ import Intersective.QuasiCRTResidue
 import Intersective.QuasiShift
 
 /-!
-# Sections 4 and 6. Lemma 5.4 for a single progression
+# Sections 3 and 5. Lemma 4.4 for a single progression
 
 At p dividing v take the sole residue r modulo the exact power of p
-in v, with weight one. For the residue used in Section 6 this is
+in v, with weight one. For the residue used in Section 5 this is
 precisely the reduction of the chosen p-adic root. For squares and
 cubes it is zero.
 -/
@@ -50,7 +50,7 @@ theorem single_average (hr : r < v) (q : ℕ) [NeZero q] (f : ZMod q → ℂ) :
   refine congrArg (single v r).average (funext fun x => ?_)
   rw [Classes.factor,single_step (Nat.lt_of_le_of_lt (Nat.zero_le r) hr),single_residue hr]
 
-/-- The second assertion of Lemma 5.4 discards all primes other than p. -/
+/-- The second assertion of Lemma 4.4 discards all primes other than p. -/
 theorem single_primary (hr : r < v) (p : ℕ) [hp : Fact p.Prime] (m : ℕ)
     (f : ZMod (p^m) → ℂ) :
     (∑ y : ZMod (p^m), f (r+v*y)) =
@@ -75,7 +75,7 @@ theorem single_primary (hr : r < v) (p : ℕ) [hp : Fact p.Prime] (m : ℕ)
 end WeightedProgressions
 open WeightedProgressions
 
-/-- Equation (5.11) for the single progressions of Sections 4 and 6. -/
+/-- Equation (4.11) for the single progressions of Sections 3 and 5. -/
 theorem quasiT_single_factorization (h : ℤ[X]) (hi : Counting.IsIntersective h)
     {a : ℤ} {q : ℕ} [NeZero q] (hcop : a.natAbs.Coprime q) :
     ∃ A : q.primeFactors → ℕ,
@@ -93,8 +93,8 @@ theorem quasiT_single_factorization (h : ℤ[X]) (hi : Counting.IsIntersective h
   let : Fact i.val.Prime := ⟨Nat.prime_of_mem_primeFactors i.property⟩
   exact single_average hr _ (polynomialPhase h (A i) _)
 
-/-- Formula (5.7) at the chosen p-adic root. Only the representative of
-the center remains to be translated after Lemma 5.4. -/
+/-- Formula (4.7) at the chosen p-adic root. Only the representative of
+the center remains to be translated after Lemma 4.4. -/
 theorem quasiT_single_local (h : ℤ[X]) (hi : Counting.IsIntersective h)
     {p : ℕ} [Fact p.Prime] (a m : ℕ) {v : ℕ} (hv : 0 < v) :
     quasiT h (quasiResidue h hi v) v a (p^m) =

@@ -3,7 +3,7 @@ import Intersective.PrimeFiniteParseval
 /-!
 # Appendix B. The second moment of the errors in residue classes
 
-In (B.2) the number of characters cancels the factor 1/φ(M).
+In the Parseval estimate the number of characters cancels the factor 1/φ(M).
 Both the character contribution and the term (log M)² are uniform
 for M ≤ N^(2/3) and |η| ≤ N^(-1/2).
 -/
@@ -42,7 +42,7 @@ private theorem combine_residue_error {H ε L y : ℝ} (hH : 1 ≤ H) (hy : 1 �
     show (1/2+ε/4) * (↑(2:ℕ):ℝ) = 1+ε/2 by push_cast; ring]
   linarith only [hL',mul_le_mul_of_nonneg_right h2 hy0]
 
-/-- Equation (B.2), including all residue classes. -/
+/-- A second moment bound from (7), including all residue classes. -/
 theorem residue_error_sq (hS : SmoothedCharacter) {ε : ℝ} (he : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, ∀ (M : ℕ) [NeZero M], (M:ℝ) ≤ (N:ℝ)^(2/3:ℝ) →
       ∀ η : ℝ, |η| ≤ (N:ℝ)^(-(1/2:ℝ)) →

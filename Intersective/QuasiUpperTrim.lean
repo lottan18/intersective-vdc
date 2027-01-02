@@ -1,7 +1,7 @@
 import Intersective.QuasiCRT
 import Intersective.QuasiUpperScale
 
-/-! # The sector estimate at the cutoffs of Section 6 -/
+/-! # The sector estimate at the cutoffs of Section 5 -/
 noncomputable section
 open Real Polynomial
 namespace Intersective

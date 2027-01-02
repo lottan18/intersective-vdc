@@ -1,7 +1,7 @@
 import Intersective.QuasiCRTDefs
 import Intersective.QuasiMajorDefs
 
-/-! # The cutoffs and weighted sum of Sections 5 and 6
+/-! # The cutoffs and weighted sum of Sections 4 and 5
 
 X, V and H are real parameters. Integer parts appear only at the
 endpoints of finite sums and in the divisor weights.

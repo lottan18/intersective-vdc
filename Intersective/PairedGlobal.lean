@@ -11,14 +11,14 @@ noncomputable section
 open Filter Finset Real Polynomial
 namespace Intersective.Paired
 
-def rows (F : Family) : SectionFive.Family := fun v =>
+def rows (F : Family) : SectionFour.Family := fun v =>
   ⟨RowChoice F v,inferInstance,inferInstance,rowResidue,step,residue_lt⟩
 
 theorem rows_T (h : ℤ[X]) (F : Family) (v : ℕ) (a : ℤ) (q : ℕ) :
-    SectionFive.T h (rows F) v a q = T h F v a q := rfl
+    SectionFour.T h (rows F) v a q = T h F v a q := rfl
 
 theorem weights {V σ : ℝ} (hV : 1 ≤ V) (hσ : 0 ≤ σ) :
-    SectionFive.Weights V (weight ⌊V⌋₊ σ) := by
+    SectionFour.Weights V (weight ⌊V⌋₊ σ) := by
   refine ⟨weight_one (Nat.floor_pos.mpr hV) _,fun v hv => ?_⟩
   exact (weight_bound (mem_Icc.mp hv).1 hσ).trans
     (div_le_div_of_nonneg_right (Nat.floor_le (zero_le_one.trans hV)) (Nat.cast_nonneg _))
@@ -29,7 +29,7 @@ theorem power_arcs {h : ℤ[X]} {F : Family} {σ : ℝ} (hk : 2 ≤ h.natDegree)
   classical
   intro ε hε
   obtain ⟨M,hM,hstep⟩ := step_bound g
-  obtain ⟨n₀,_,A,hA,hrows⟩ := SectionFive.arcs hk ha hM
+  obtain ⟨n₀,_,A,hA,hrows⟩ := SectionFour.arcs hk ha hM
   obtain ⟨K,_,hcontrol⟩ := control ε hε
   let L := max A K
   have hAL : A ≤ L := le_max_left _ _
@@ -39,8 +39,8 @@ theorem power_arcs {h : ℤ[X]} {F : Family} {σ : ℝ} (hk : 2 ≤ h.natDegree)
   let X := quasiX h N
   let V := quasiV h.natDegree X
   let Y := (h.leadingCoeff:ℝ) * X^(2/3:ℝ)
-  let S := SectionFive.majorIndices Y
-  let C := fun i : ℕ × ℕ => SectionFive.globalC h (rows F) ⌊V⌋₊ (weight ⌊V⌋₊ σ) i.1 i.2
+  let S := SectionFour.majorIndices Y
+  let C := fun i : ℕ × ℕ => SectionFour.globalC h (rows F) ⌊V⌋₊ (weight ⌊V⌋₊ σ) i.1 i.2
   have ha' : 0 < (h.leadingCoeff:ℝ) := by exact_mod_cast ha
   have hX : 0 ≤ X := by unfold X quasiX; positivity
   have hY : 0 ≤ Y := by unfold Y; positivity
@@ -50,7 +50,7 @@ theorem power_arcs {h : ℤ[X]} {F : Family} {σ : ℝ} (hk : 2 ≤ h.natDegree)
     (weights hv hσ)
   have hstar (i : ℕ × ℕ) (hi : i ∈ S) : ∃ z : ℂ, z ∈ quarterSector ∧
       ‖C i - z‖ ≤ i.2 * (L * (V ^ (-σ/2) * X^ε)) := by
-    obtain ⟨hqi,_,hcop,hqx⟩ := (SectionFive.mem_majorIndices hY _).mp hi
+    obtain ⟨hqi,_,hcop,hqx⟩ := (SectionFour.mem_majorIndices hY _).mp hi
     obtain ⟨z,hz,hz'⟩ := hC i.1 i.2 hqi (by simpa only [Int.natAbs_natCast] using hcop) hqx
     exact ⟨z,hz,hz'.trans (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hKL (by positivity : 0 ≤ V ^ (-σ/2) * X^ε)) (by positivity))⟩

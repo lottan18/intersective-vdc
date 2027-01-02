@@ -1,7 +1,7 @@
 import Intersective.QuasiCRTFactors
 import Intersective.QuasiTrim
 
-/-! # Section 6. The sector estimate for the actual averaged complete sum -/
+/-! # Section 5. The sector estimate for the actual averaged complete sum -/
 noncomputable section
 open Real Polynomial Finset
 namespace Intersective

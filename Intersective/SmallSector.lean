@@ -3,7 +3,7 @@ import Intersective.SmallComplete
 /-! # The closed sector before truncation
 
 The exact product for q ≤ V has no error term. This is the
-small-denominator part of the argument on page 12.
+small-denominator case of the sector estimate in Section 5.
 -/
 noncomputable section
 open Real Finset Polynomial

@@ -54,7 +54,7 @@ theorem gLocal_bound {s : ℕ} [hs : Fact s.Prime] :
   rw [mul_div_cancel₀ _ hs'.ne'] at hh
   linarith
 
-/-- Equation on page 50 before the final application of Cauchy–Schwarz. -/
+/-- The second moment of the weights used between (8) and (9). -/
 theorem class_moment {q d r : ℕ} {a : ℤ} [NeZero r]
     (hd : Squarefree d) (hq : 0 < q) (hm : d.lcm q ∣ d*r) :
     letI : NeZero d := ⟨hd.ne_zero⟩

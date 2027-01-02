@@ -1,6 +1,6 @@
 import Intersective.QuasiUpper
 
-/-! # The normalized witnesses of Section 6
+/-! # The normalized witnesses of Section 5
 
 For a polynomial with positive leading coefficient, keep the progression
 sum throughout the normalization. The lower cutoff n₀ and the constants

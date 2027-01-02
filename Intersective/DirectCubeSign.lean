@@ -1,7 +1,7 @@
 import Intersective.DirectCubeBounds
 
 /-!
-# Section 4. Nonnegativity of the local average at σ = 1/6
+# Section 3. Nonnegativity of the local average at σ = 1/6
 
 Let x = p^(1/6). The last nonconstant term in the summation by parts,
 relative to the positive main term, is at most 2(x-1)/√p in absolute

@@ -2,9 +2,9 @@ import Intersective.WeightedProgressionsCoordinate
 import Intersective.QuasiCRTCharacter
 
 /-!
-# Section 5. Applying Lemma 5.4 to polynomial phases
+# Section 4. Applying Lemma 4.4 to polynomial phases
 
-A single choice of the numerators in (5.10) gives (5.11) for every
+A single choice of the numerators in (4.10) gives (4.11) for every
 independent system of progressions. This includes the one-class
 construction and the averages over pairs.
 -/

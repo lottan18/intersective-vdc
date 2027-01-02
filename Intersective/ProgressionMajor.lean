@@ -11,7 +11,7 @@ at fixed v. The loss from the outer weights is V^(k+1).
 noncomputable section
 open Finset Polynomial Real
 open Intersective.Paired (avg)
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 theorem globalC_zero (h : ℤ[X]) (F : Family) {V : ℝ} {w : ℕ → ℝ} (hw : Weights V w) :
     globalC h F ⌊V⌋₊ w 0 1 = 1 := by
@@ -65,7 +65,7 @@ private theorem local_cost {h : ℤ[X]} {N : ℕ} {b : ℝ} (D : QuasiCut h N b)
       mul_le_mul_of_nonneg_right hη' (Nat.cast_nonneg v)]
   exact (add_le_add hm (D.tail.trans hYv)).trans_eq (by unfold Y; ring)
 
-/-- Lemma 5.1 with the common main term C(a,q) I(η) / q. -/
+/-- Lemma 4.1 with the common main term C(a,q) I(η) / q. -/
 theorem major_average {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     (ha : 0 < h.leadingCoeff) (hM : 0 < M) (n₀ : ℕ) :
     ∃ A : ℝ, 0 < A ∧ ∀ {N : ℕ} {b : ℝ} {F : Family} {w : ℕ → ℝ},
@@ -116,4 +116,4 @@ theorem major_average {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     rw [he,rpow_natCast,mul_assoc K,mul_assoc K H]
     exact mul_le_mul_of_nonneg_left (quasi_major_scale hk D.Xone D.hHlo) hK.le
 
-end Intersective.SectionFive
+end Intersective.SectionFour

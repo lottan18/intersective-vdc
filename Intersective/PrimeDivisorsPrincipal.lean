@@ -44,8 +44,8 @@ theorem T_pair_lift [NeZero M] (a : ℤ) (hs : Squarefree v) (hv : v ∣ M) (hq 
   exact congrArg (· * _) (prod_congr rfl fun p hp => by
     rw [cast_cast (Nat.dvd_of_mem_primeFactors hp) hv])
 
-/-- The second divisor expansion on page 49. No coprimality of a and q
-is needed for the identity. -/
+/-- The divisor expansion of C_d in Appendix B holds without a coprimality
+assumption on a and q. -/
 theorem principal_expansion (a : ℤ) (hq : 0 < q) (hd : Squarefree d) :
     principal a q d = ∑ v ∈ d.divisors, (moebius (d/v):ℂ) * T a q v := by
   let M := d.lcm q

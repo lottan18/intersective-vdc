@@ -2,7 +2,7 @@ import Intersective.GaloisTriples
 import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
-/-! # Appendix G. A single polynomial detecting the embeddings
+/-! # A single polynomial detecting embeddings for the triples of Appendix F
 
 Choose an integral primitive element of each field, then multiply its
 monic minimal polynomial into the product only once. -/

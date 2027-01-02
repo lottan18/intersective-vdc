@@ -1,10 +1,10 @@
 import Intersective.PairedWeights
 
-/-! # Section 7.2. Positivity at a good prime
+/-! # Section 7. Positivity at a good prime
 
 For p below the manuscript threshold, the trivial bound suffices.
-Above it we use (7.13) or (F.1). The extra fixed factor in the lower
-threshold for Case 4 is absorbed in the choice of X₀.
+Above it we use either a monomial bound or the pair estimate from Appendix E.
+The choice of X₀ absorbs the extra fixed factor for the pair estimate.
 -/
 noncomputable section
 open Real Finset
@@ -85,7 +85,7 @@ theorem good_correction {k p m : ℕ} (hk : 2 ≤ k) (hp : p.Prime)
 
 
 /-- Take the common truncation index past the last local difference.
-The first two terms telescope to U 1, as in the proof of Lemma 7.2. -/
+The first two terms telescope to U 1, as in (7.5). -/
 theorem local_sum {ι : Type*} (P : ι → ℕ) (U : ι → ℕ → ℂ) (i : ι)
     {m K J : ℕ} (hp : (P i).Prime) (hK : J+1 ≤ K)
     (hst : ∀ j, J ≤ j → U i (j+1) = (P i : ℂ)^m) (σ : ℝ) :
@@ -107,7 +107,7 @@ theorem local_sum {ι : Type*} (P : ι → ℕ) (U : ι → ℕ → ℂ) (i : ι
     | succ j =>
       rw [CompleteProduct.diff, hst (j+1) (by omega), hst j (by omega), sub_self, mul_zero]
 
-/-- The sole possible exceptional value gives formula (7.12). -/
+/-- The sole possible exceptional value gives the local factor in (7.3). -/
 theorem good_last {p m n : ℕ} {U : ℕ → ℂ} (hp : p.Prime)
     (hst : U (n+1+1) = (p:ℂ)^m)
     (hz : ∀ j, j+1 < n+1 → U (j+1) = 0) (σ : ℝ) :

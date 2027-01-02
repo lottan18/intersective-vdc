@@ -2,11 +2,11 @@ import Intersective.PairedLocalChoice
 import Intersective.GoodReduction
 
 /-!
-# Section 7.1. The local families at all prime powers
+# Sections 7 and 8. The local families at all prime powers
 
 A single family works for every reduced fraction. A finite maximum
-absorbs the losses at small primes. The first column has the stronger
-bound of Appendix F for all sufficiently large primes.
+absorbs the losses at small primes. For sufficiently large primes,
+the first column uses the pair average from Appendix E.
 -/
 
 noncomputable section
@@ -43,8 +43,8 @@ theorem family_of_choices {X₀ : ℕ}
   · intro p hp a m hm ha hlarge
     exact (hC p).first a m hm ha hlarge
 
-/-- Cases 1–4 with the conclusion of Appendices E and F as the only
-finite-field input apart from Chen–Nechaev. -/
+/-- The local construction uses the pair estimates of Appendices D and E
+and the Chen–Nechaev bound. -/
 theorem local_family (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
     (hgood : ∀ (p : ℕ) [Fact p.Prime], p ∉ B → SymmetricAt h p)
     (hA : 0 ≤ A) (hCN : ChenNechaev h.natDegree A)

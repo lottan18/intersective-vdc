@@ -28,7 +28,7 @@ structure Choice (h : ℤ[X]) (B : Finset ℕ) (A : ℝ) (X₀ p : ℕ) [Fact p.
   first : ∀ (a m : ℕ), 0 < m → a.Coprime (p^m) → X₀ < p →
     ‖(C 0).average h p a m‖ ≤ (12*(h.natDegree:ℝ)^2 / Real.sqrt p) * (p:ℝ)^m
 
-/-- Case 1 uses the local sequence of Section 6 with a shift by one.
+/-- At a bad prime, shift the local sequence of Section 5 by one.
 The root is fixed before the power of p is specified. -/
 theorem choice_bad (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
     (hA : 0 ≤ A) (hCN : ChenNechaev h.natDegree A)
@@ -42,7 +42,7 @@ theorem choice_bad (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
   simp_rw [atRoot_average]
   exact bad_progression hk hA hCN (quasiRoot_eval h hi p) (padicUnit_of_coprime hm ha) m
 
-/-- Case 2 uses (7.5) from the first column onward. -/
+/-- At a small good prime, perturb both roots from the first column onward. -/
 theorem choice_small (hb : p ∉ B) (hsmall : p ≤ X₀)
     (D : Perturbation h p) (he : 0 < D.e) :
     Choice h B A X₀ p D.column D.loss := by
@@ -53,7 +53,7 @@ theorem choice_small (hb : p ∉ B) (hsmall : p ≤ X₀)
     (fun hz => (he.ne' hz).elim)
 
 /-- At a large prime the first column comes from Cₚ, and all subsequent
-columns use (7.5) with unit parameters. -/
+columns use perturbations with unit parameters. -/
 def largeColumns (D : Perturbation h p)
     (hne : (pairSet (h.map (algebraMap ℤ (ZMod p)))).Nonempty) : ℕ → Column
   | 0 => onCurve h p hne

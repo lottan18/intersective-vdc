@@ -9,7 +9,7 @@ import Intersective.PairedLocalCurveElementary
 import Mathlib.Tactic
 
 /-!
-# Appendix F. Components of the curve with a polynomial phase
+# Appendix E. Components of the curve with a polynomial phase
 
 Adapted from PaperLib, AlgebraicGeometry/LangWeilHypersurface/CurveExpSum.lean
 (Apache-2.0). The factorization and nonabsolute component bounds are used

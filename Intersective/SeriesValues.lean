@@ -117,7 +117,7 @@ theorem OppositeSeries.opposite_digits (hs : OppositeSeries h f g) :
     ∃ x ∈ firstDigits h p, -x ∈ firstDigits h p :=
   opposite_digits_of_values (SeriesSymmetricAt.oppositeValues ⟨f,g,hs⟩)
 
-/-- Equivalence of Formulations 2 and 4 at all sufficiently large primes. -/
+/-- Opposite p-adic values and formal paths are equivalent at all sufficiently large primes. -/
 theorem eventually_opposite_values_iff (hn : h ≠ 0) :
     ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], OppositeValuesAt h p ↔ SeriesSymmetricAt h p := by
   filter_upwards [lifting hn] with p hp

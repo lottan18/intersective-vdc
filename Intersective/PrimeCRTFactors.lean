@@ -1,6 +1,6 @@
 import Intersective.PrimeCRTLocal
 
-/-! # The two prime factors in Section 10.1 -/
+/-! # The two prime factors in Section 11 -/
 
 noncomputable section
 open Finset
@@ -86,7 +86,7 @@ theorem twoWeights_fourier [Fact s.Prime] (hs : 2 < s) (h : A.Coprime s) (z u : 
   push_cast
   linear_combination -(u : ℂ) * hc
 
-/-- The normalized choice of the weights in Section 10.1. -/
+/-- The normalized choice of the weights in Section 11. -/
 theorem S1_eq [Fact s.Prime] (hs : 2 < s) (h : A.Coprime s) :
     S1 s A = ((‖1 - phase A s 1‖^2 / (s : ℝ) : ℝ) : ℂ) := by
   rw [S1_eq_sum, w_eq_twoWeights hs, twoWeights_fourier hs h]

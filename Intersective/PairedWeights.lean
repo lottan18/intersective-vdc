@@ -1,10 +1,10 @@
 import Intersective.PairedDefs
 
-/-! # Section 7.2. Divisor weights
+/-! # Section 7. Divisor weights
 
-The shift by one in (7.10) makes the coefficient of the unrestricted
+The shift by one in (7.4) makes the coefficient of the unrestricted
 complete sum vanish. The λ weights are the same finite Möbius inversion
-as in Section 5.
+as in Section 4.
 -/
 noncomputable section
 open Finset Real
@@ -36,7 +36,7 @@ theorem b_squarefree {d : ℕ} (hd : Squarefree d) (σ : ℝ) : b σ d = 1 := by
   intro p _
   simp [Nat.sub_eq_zero_of_le ((Nat.squarefree_iff_factorization_le_one hd.ne_zero).mp hd p)]
 
-/-- The last entry in the second row of the table following (7.10). -/
+/-- The radical formula for the divisor weight in (7.4). -/
 theorem b_radical {d : ℕ} (hd : d ≠ 0) (σ : ℝ) :
     b σ d = ((d / ∏ p ∈ d.primeFactors, p : ℕ) : ℝ) ^ (-σ) := by
   have hp : 0 < ∏ p ∈ d.primeFactors, p :=

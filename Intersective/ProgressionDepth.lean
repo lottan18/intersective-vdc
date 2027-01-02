@@ -1,7 +1,7 @@
 import Intersective.ProgressionTaylor
 import Intersective.LocalSymmetry
 
-/-! §7. Matching valuations for the two perturbed progressions. -/
+/-! §§7–8. Matching valuations for the two perturbed progressions. -/
 noncomputable section
 open Polynomial
 namespace Intersective

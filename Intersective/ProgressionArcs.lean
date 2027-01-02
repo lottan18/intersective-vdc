@@ -10,7 +10,7 @@ provided the common bound for the steps is fixed.
 -/
 noncomputable section
 open Filter Finset Real Polynomial
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 def majorIndices (Y : ℝ) : Finset (ℕ × ℕ) :=
   ((range ⌊Y⌋₊) ×ˢ (Icc 1 ⌊Y⌋₊)).filter (fun x => x.1 < x.2 ∧ x.1.Coprime x.2)
@@ -43,7 +43,7 @@ private theorem real_div_nat (z J : ℂ) (q : ℕ) :
     (z / (q:ℂ) * J).re = (z*J).re / q := by
   rw [div_mul_eq_mul_div, ← Complex.ofReal_natCast,Complex.div_ofReal_re]
 
-/-- The uniform estimates needed in Proposition 5.3. -/
+/-- The uniform estimates needed in Proposition 4.3. -/
 theorem arcs {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     (ha : 0 < h.leadingCoeff) (hM : 0 < M) :
     ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ N : ℕ in atTop,
@@ -127,4 +127,4 @@ theorem arcs {h : ℤ[X]} {M : ℕ} (hk : 2 ≤ h.natDegree)
     rw [neg_mul]
     exact (abs_le.mp h).1
 
-end Intersective.SectionFive
+end Intersective.SectionFour

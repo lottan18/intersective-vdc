@@ -2,7 +2,7 @@ import Intersective.PairCounts
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
-/-! # Appendix E. Nonconstancy of the phase on the components
+/-! # Appendix D. Nonconstancy of the phase on the components
 
 The two one-variable polynomials in the last argument have no common
 nonconstant divisor. This proves condition (C) of Chalk and Smith.

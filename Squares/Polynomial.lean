@@ -60,7 +60,7 @@ theorem witness_constant_nonneg {X : ℕ} {a₀ : ℝ} {a : ℕ → ℝ}
   exact intervalIntegral.integral_nonneg_of_forall (by norm_num) h.1
 
 /-- Normalization rules out a zero integral for the nonnegative continuous
-polynomial; this establishes the strict positivity used in Appendix B. -/
+polynomial, as in Appendix B of the Fan–Lott squares manuscript. -/
 theorem witness_constant_pos {X : ℕ} {a₀ : ℝ} {a : ℕ → ℝ}
     (h : IsSquareWitness X a₀ a) : 0 < a₀ := by
   have hp := continuous_squarePolynomial X a₀ a
@@ -154,8 +154,8 @@ theorem integral_extract_coefficient (X : ℕ) (a₀ : ℝ) (a : ℕ → ℝ)
   · apply Continuous.intervalIntegrable
     fun_prop
 
-/-- The coefficient bound used in the lower-bound appendix, proved for actual
-cosine polynomials rather than assumed as a Fourier-analysis interface. -/
+/-- The coefficient bound in the lower-bound appendix of the Fan–Lott
+squares manuscript, proved here for cosine polynomials. -/
 theorem witness_coefficient_bound {X : ℕ} {a₀ : ℝ} {a : ℕ → ℝ}
     (h : IsSquareWitness X a₀ a) {n : ℕ} (hn : n ∈ Finset.Icc 1 X) :
     |a n| ≤ 2 * a₀ := by

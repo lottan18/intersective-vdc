@@ -3,7 +3,7 @@ import Intersective.PrimePairs
 import Intersective.UpperSupport
 import Intersective.QuasiMajorFiber
 
-/-! # Section 10.1. The exponential sum over shifted primes
+/-! # Section 11. The exponential sum over shifted primes
 
 The outer weight is signed. We first take the weighted average of pairs
 in the manuscript, then prove the two rearrangements used in Appendix B.

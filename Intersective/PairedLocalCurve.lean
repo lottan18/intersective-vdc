@@ -1,7 +1,7 @@
 import Intersective.PairedLocalCurveComponents
 import Intersective.PairedLocalCurveAverage
 
-/-! # The normalized estimate (F.1) from the bound on nonlinear components -/
+/-! # Appendix E. Bounding the pair average via nonlinear components -/
 open Polynomial Finset MvPolynomial
 namespace Intersective
 

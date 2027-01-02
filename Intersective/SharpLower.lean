@@ -3,7 +3,7 @@ import Intersective.GaloisDensity
 
 /-! # Theorem 1(i). The lower bound without a log-log loss
 
-We truncate the geometric choice of digit depth in Section 9 at
+We truncate the geometric choice of digit depth in Section 10 at
 `m = Nat.log Q N + 1` and put the remaining mass on the uniform grid
 of denominator `p^(m+1)`. Starting at level 1, `Sharp.rate p m 1 n`
 tests divisibility by `p^2` through `p^(m+1)`. If every test succeeds,

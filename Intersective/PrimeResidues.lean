@@ -2,7 +2,7 @@ import Intersective.WeightedProgressionsShifted
 import Intersective.PrimeProgression
 import Intersective.PrimeUniform
 
-/-! # Section 10.1. The pairs of progressions in the two sums
+/-! # Section 11. The pairs of progressions in the two sums
 
 We parametrize the line r + r' = 2 by (1+t,1−t). The first coordinate
 recovers t, even at 2. Thus summing over the admissible parameters and
@@ -102,7 +102,7 @@ theorem average_sq (V : ℕ) (A : ℕ → ℂ) :
 local instance neZeroSq {V : ℕ} (v : ↥(sq V)) : NeZero v.val :=
   ⟨(mem_sq.mp v.property).2.ne_zero⟩
 
-/-- The average over v and over ℛᵥ in (10.1), with H and V as in the paper. -/
+/-- The average over v and over ℛᵥ in (11.1), with H and V as in the paper. -/
 theorem witnessSum_eq_pairs (N : ℕ) (θ : ℝ) :
     let H := height N
     let V := ⌊limit H⌋₊
@@ -129,7 +129,7 @@ theorem witnessSum_eq_pairs (N : ℕ) (θ : ℝ) :
         Nat.le_of_lt_succ (mem_range.mp hn)⟩,hr⟩)
     simp [hn', term, Λ']
 
-/-- The complete sum with the same weights and the same pairs as (10.1). -/
+/-- The complete sum with the same weights and the same pairs as (11.1). -/
 theorem C_eq_pairs (V : ℕ) (a : ℤ) (q : ℕ) [NeZero q] :
     C V a q = ∑ v : ↥(sq V), (weight V v.val : ℂ) *
       (residueAverage v.val (fun r =>

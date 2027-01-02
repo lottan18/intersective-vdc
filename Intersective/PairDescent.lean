@@ -2,7 +2,7 @@ import Intersective.Pairs
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.FieldTheory.Finite.Basic
 
-/-! # Appendix E. Selecting and descending the distinguished factor -/
+/-! # Appendix D. Selecting and descending the distinguished factor -/
 
 open MvPolynomial
 noncomputable section

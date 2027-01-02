@@ -45,7 +45,7 @@ theorem crtLocalCharacter {n : ℕ} [NeZero n] (ψ : AddChar (ZMod n) ℂ)
   rw [← ZMod.isUnit_iff_coprime, ZMod.natCast_zmod_val, isUnit_iff_exists_inv]
   exact Finite.surjective_of_injective hinj 1
 
-/-- Equation (5.10) as an identity of additive characters. -/
+/-- Equation (4.10) as an identity of additive characters. -/
 theorem crtCharacter {ι : Type} [Fintype ι] (m : ι → ℕ) [∀ i, NeZero (m i)]
     {q : ℕ} [NeZero q] (φ : ZMod q ≃+* (∀ i, ZMod (m i)))
     (a : ℤ) (ha : a.natAbs.Coprime q) :

@@ -1,6 +1,6 @@
 import Intersective.WeightedProgressionsLocal
 
-/-! # Lemma 5.4. Multiplicativity of averages over progressions -/
+/-! # Lemma 4.4. Multiplicativity of averages over progressions -/
 noncomputable section
 open Finset
 namespace Intersective.WeightedProgressions
@@ -47,7 +47,7 @@ theorem average_product (hc : Pairwise (fun i j => (q i).Coprime (q j)))
 
 variable [Fintype J]
 
-/-- Lemma 5.4 on finite residue rings. The individual factors reduce to
+/-- Lemma 4.4 on finite residue rings. The individual factors reduce to
 the restricted collections by `local_average`. -/
 theorem multiplicative (hc : Pairwise (fun i j => (q i).Coprime (q j)))
     (f : ∀ j, ZMod (q j) → ℂ) :

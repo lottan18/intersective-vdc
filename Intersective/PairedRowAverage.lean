@@ -4,7 +4,7 @@ import Intersective.PairedRowSwap
 # Section 7. The two displayed averages
 
 The second row runs through precisely the same multiset of progressions
-as the first. This identifies both formulas with the sums of Section 5.
+as the first. This identifies both formulas with the sums of Section 4.
 -/
 noncomputable section
 open Finset Polynomial
@@ -28,7 +28,7 @@ theorem avg_both (f : RowChoice F v → ℂ) :
 /-- The average over both entries of each pair, with the corresponding
 common difference in front of each inner exponential sum. -/
 theorem BH_eq_pairs (n₀ : ℕ) (V : ℝ) (w : ℕ → ℝ) (X H θ : ℝ) :
-    SectionFive.BH h (rows F) n₀ V w X H θ =
+    SectionFour.BH h (rows F) n₀ V w X H θ =
       ∑ v ∈ Icc 1 ⌊V⌋₊, (w v : ℂ) * avg (fun i : RowChoice F v =>
         let i' := R.other i
         (step i : ℂ) / 2 * (∑ n ∈ Icc n₀ ⌊X⌋₊ with n % step i = rowResidue i,
@@ -58,7 +58,7 @@ theorem T_eq_pairs (v : ℕ) (a : ℤ) (q : ℕ) [NeZero q] :
 
 /-- The resulting complete sum C(a,q) with arbitrary outer weights. -/
 theorem C_eq_pairs (V : ℕ) (w : ℕ → ℝ) (a : ℤ) (q : ℕ) [NeZero q] :
-    SectionFive.globalC h (rows F) V w a q =
+    SectionFour.globalC h (rows F) V w a q =
       ∑ v ∈ Icc 1 V, (w v : ℂ) * avg (fun i : RowChoice F v =>
         quasiT h (rowResidue i) (step i) a q / 2 +
         quasiT h (rowResidue (R.other i)) (step (R.other i)) a q / 2) := by

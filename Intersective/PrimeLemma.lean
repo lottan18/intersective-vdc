@@ -1,7 +1,7 @@
 import Intersective.PrimeComplete
 import Intersective.PrimeResidues
 
-/-! # The local factors for shifted primes, §10.1 -/
+/-! # The local factors for shifted primes, §11 -/
 noncomputable section
 open Finset
 open scoped Classical
@@ -43,7 +43,7 @@ theorem C_eq_Cstar {a : ℤ} {q V : ℕ} (hq : 0 < q) (ha : a.natAbs.Coprime q)
 
 /-- For q at most V, a single choice of the local characters gives the exact
 product. For q larger than V, the estimate remains uniform in V. -/
-theorem lemma_9_2 {ε : ℝ} (he : 0 < ε) :
+theorem lemma_11_2 {ε : ℝ} (he : 0 < ε) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ V : ℕ, 0 < V →
       C V 0 1 = 1 ∧ ∀ (a : ℤ) (q : ℕ), 0 < q → a.natAbs.Coprime q →
         ‖C V a q‖ ≤ B * (q:ℝ)^(-1 + ε) ∧

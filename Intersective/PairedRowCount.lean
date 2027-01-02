@@ -1,7 +1,7 @@
 import Intersective.PairedRowFamily
 import Intersective.PairedGlobal
 
-/-! # Section 7.1. The common difference and the number of ordered choices -/
+/-! # Section 7. The common difference and the number of ordered choices -/
 noncomputable section
 open Finset Polynomial
 namespace Intersective.Paired
@@ -34,8 +34,8 @@ theorem card_product (v : ℕ) :
   let : Fact p.val.Prime := ⟨Nat.prime_of_mem_primeFactors p.property⟩
   exact (R.ordered p.val _ (depth_positive p.property)).2
 
-/-- The two products on page 26. The first uses Cases 2 and 3, and
-the second uses Cₚ. Bad primes have only one possible pair. -/
+/-- The first product counts the perturbed pairs and the second counts
+the points of Cₚ. Bad primes have only one possible pair. -/
 theorem card (v : ℕ) :
     Fintype.card (RowChoice F v) =
       (∏ p ∈ v.primeFactors with p ∉ B ∧ (2 ≤ v.factorization p ∨ p ≤ X₀), 2 * (p-1)) *
@@ -50,7 +50,7 @@ theorem card (v : ℕ) :
   · have hu : 2 ≤ v.factorization p ∨ p ≤ X₀ := by omega
     simp [columnCount,hb,hd,hu]
 
-/-- When all columns come from Case 3, the count is 2^ω(v) φ(rad(v)). -/
+/-- When each p ∣ v exceeds X₀ and νₚ(v) ≥ 2, the count is 2^ω(v) φ(rad(v)). -/
 theorem card_case_three (hv : ∀ p ∈ v.primeFactors, X₀ < p ∧ 2 ≤ v.factorization p) :
     Fintype.card (RowChoice F v) =
       2 ^ v.primeFactors.card * Nat.totient (∏ p ∈ v.primeFactors, p) := by

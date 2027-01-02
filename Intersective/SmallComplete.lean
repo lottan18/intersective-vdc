@@ -1,6 +1,6 @@
 import Intersective.QuasiCRT
 
-/-! # Section 4. Exact factorization for q ≤ V
+/-! # Section 3. Exact factorization for q ≤ V
 
 If a term is omitted by the cutoff, its index cannot divide q.
 Some local difference in that product is therefore zero.

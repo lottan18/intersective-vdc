@@ -3,7 +3,7 @@ import Intersective.QuasiUpperTrim
 import Intersective.QuasiUpperMajor
 import Intersective.QuasiMinorDefs
 
-/-! # Supplying the circle-method criterion with the Section 6 sums
+/-! # Supplying the circle-method criterion with the Section 5 sums
 
 At θ = 0 the normalized complete sum is one. The main term there is
 therefore a positive constant times H, allowing all estimates to be

@@ -1,7 +1,7 @@
 import Intersective.SeriesSchmidt
 
 /-!
-# Appendix E. Two components through the origin for X³ − Y³
+# Appendix D. Two components through the origin for X³ − Y³
 
 Both components contain the initial point. The arc (t,t) singles out
 the linear component and gives p−1 admissible pairs when p > 3.

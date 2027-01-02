@@ -1,6 +1,6 @@
 import Intersective.WeightedProgressionsAverage
 
-/-! # Lemma 5.4. The two uses of the Chinese remainder theorem
+/-! # Lemma 4.4. The two uses of the Chinese remainder theorem
 
 We use CRT for the independent local classes, and again for the
 argument of the periodic functions with pairwise coprime periods.

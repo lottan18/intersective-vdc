@@ -44,9 +44,9 @@ theorem squarefree_corollary {h : ℤ[X]} (hk : 2 ≤ h.natDegree) (hi : Countin
     PowerBound h (strongExponent h.natDegree) :=
   theorem2 hk (squarefree_strong hi hs) upper
 
-/-- Theorem 4. Squarefree cubics use the corollary to Theorem 2.
+/-- Corollary 1.1. Squarefree cubics use Corollary 1.2.
 The repeated-root case uses the rational odd-multiplicity root and Theorem 1(ii). -/
-theorem theorem4 {h : ℤ[X]} (hd : h.natDegree = 3) (hi : Counting.IsIntersective h)
+theorem cubic_corollary {h : ℤ[X]} (hd : h.natDegree = 3) (hi : Counting.IsIntersective h)
     (upper : PowerArcInputs h) : StrongVdC h := by
   have hk : 2 ≤ h.natDegree := by omega
   by_cases hs : Counting.IsSimple h
@@ -68,7 +68,7 @@ theorem StrongVdC.difference {h : ℤ[X]} (hv : StrongVdC h) :
   obtain ⟨c,hc,h⟩ := hv
   exact ⟨c,hc,h.difference⟩
 
-/-- Three parts of the forbidden-differences corollary. -/
+/-- Corollary 1.3(i)–(iii). -/
 theorem differences {h : ℤ[X]} (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
     (upper : PowerArcInputs h) :
     (Symmetry h → ∃ c : ℝ, 0 < c ∧ DiffBound h c) ∧
@@ -76,7 +76,7 @@ theorem differences {h : ℤ[X]} (hk : 2 ≤ h.natDegree) (hi : Counting.IsInter
     (h.natDegree = 3 → ∃ c : ℝ, 0 < c ∧ DiffBound h c) :=
   ⟨fun hs => (theorem1_ii hk hi hs upper).2.difference,
    fun hs => (theorem2 hk hs upper).difference,
-   fun hd => (theorem4 hd hi upper).difference⟩
+   fun hd => (cubic_corollary hd hi upper).difference⟩
 
 theorem lowerScale_small {η : ℝ} (hη : 0 < η) :
     ∀ᶠ N : ℕ in atTop, lowerScale N ≤ η * log N := by

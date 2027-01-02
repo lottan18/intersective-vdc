@@ -1,7 +1,7 @@
 import Intersective.Power
 import Intersective.Quasi
 
-/-! §§5 and 7. From pointwise major and minor arc estimates to the
+/-! §§4 and 7. From pointwise major and minor arc estimates to the
 circle criterion, followed by the sector and truncation estimates. -/
 noncomputable section
 open Filter Polynomial

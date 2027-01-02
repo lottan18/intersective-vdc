@@ -1,7 +1,7 @@
 import Intersective.PairedLocalColumn
 import Intersective.PairedLocalPerturbation
 
-/-! # Cases 2 and 3. Both orders of every pair in (7.5) -/
+/-! # Sections 7 and 8. Both orders of each perturbed pair -/
 noncomputable section
 open Polynomial Finset
 open scoped ComplexConjugate
@@ -51,7 +51,7 @@ theorem lower (n : ℕ) (x : (D.column n).ι) : n+1 ≤ (D.column n).f x := by
   split <;> omega
 
 /-- The extra exponent of p is fixed at each of the finitely many
-small primes. In Case 3 it is zero. -/
+small primes. At large primes it is zero. -/
 def loss : ℕ := D.e*h.natDegree + D.i + D.j + (D.α-1) + (D.β-1)
 
 theorem upper (n : ℕ) (x : (D.column n).ι) :
@@ -83,7 +83,7 @@ theorem right_eq (n : ℕ) (t : (ZMod p)ˣ) (a m : ℕ) :
     quasiT h (D.r' n t) (p^(D.f' n)) a (p^m) = completeSum (D.right n t) a m :=
   quasiT_residue h _ (step_depth D.hv (unit_lift t) _ _ _) _ _
 
-/-- Conjugacy (7.3) for the actual integral progressions. -/
+/-- Conjugacy (7.1) and (8.1) for the integral progressions. -/
 theorem conjugate {n a : ℕ} (hn : 0 < n + D.e) (ha : IsUnit (a : ℤ_[p]))
     (t : (ZMod p)ˣ) (m : ℕ) :
     quasiT h (D.r n t) (p^(D.f n)) a (p^m) =
@@ -123,7 +123,7 @@ theorem norm_le {n a : ℕ} (hn : 0 < n + D.e) (ha : IsUnit (a : ℤ_[p])) (m : 
   refine (div_le_div_of_nonneg_right (norm_add_le _ _) (by positivity)).trans ?_
   rw [Complex.norm_conj, ← mul_two, mul_div_mul_right _ _ (by norm_num : (2:ℝ) ≠ 0)]
 
-/-- The first threshold in (7.11), with the rescaling absorbed in νₚ(c). -/
+/-- The threshold for a full sum, with the rescaling absorbed in νₚ(c). -/
 def threshold (n : ℕ) : ℕ := D.d + (n+D.e)*(D.k*D.l)
 
 theorem full {n a m : ℕ} (hn : 0 < n + D.e) (ha : IsUnit (a : ℤ_[p]))

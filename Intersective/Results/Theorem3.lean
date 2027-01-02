@@ -1,6 +1,6 @@
 import Intersective.SeriesCounting
 
-/-! # Theorem 3 · The density of squarefree intersective polynomials (§8) -/
+/-! # Theorem 3 · The density of squarefree intersective polynomials (§9) -/
 noncomputable section
 open Filter Polynomial Real
 open scoped Classical

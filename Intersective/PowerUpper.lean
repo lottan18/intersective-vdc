@@ -12,7 +12,7 @@ noncomputable section
 open Polynomial Filter
 namespace Intersective
 
-/-- Corollary F.1 with the explicit constant, for the whole set of pairs. -/
+/-- A version of Corollary E.1 for the pairs on h(X) + h(Y) = 0. -/
 theorem pair_average_estimate (k : ℕ) : Paired.AverageEstimate k :=
   pairAverage_bound_of_phase k (MvPolynomial.norm_sum_phase_of_isAbsolutelyIrreducible (k := k))
 
@@ -32,17 +32,17 @@ theorem strong_upper {h : ℤ[X]} (hk : 2 ≤ h.natDegree) (hs : SeriesStrongSym
     PowerBound h (strongExponent h.natDegree) :=
   theorem2 hk hs.toStrongSymmetry (power_arc_inputs hk)
 
-/-- Corollary 1.1. -/
+/-- Corollary 1.2. -/
 theorem squarefree_upper {h : ℤ[X]} (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
     (hs : Counting.IsSimple h) : PowerBound h (strongExponent h.natDegree) :=
   strong_upper hk (squarefree_series_strong hi hs)
 
-/-- Theorem 4, using the paths at the simple or triple root. -/
+/-- Corollary 1.1, using the paths at the simple or triple root. -/
 theorem cubic_upper {h : ℤ[X]} (hd : h.natDegree = 3) (hi : Counting.IsIntersective h) :
     StrongVdC h :=
   cubic_saving_of_curves hd hi schmidt_bound (pair_average_estimate 3)
 
-/-- Corollary 1.2(i)–(iii). -/
+/-- Corollary 1.3(i)–(iii). -/
 theorem polynomial_differences {h : ℤ[X]} (hk : 2 ≤ h.natDegree)
     (hi : Counting.IsIntersective h) :
     (SeriesSymmetry h → ∃ c : ℝ, 0 < c ∧ DiffBound h c) ∧

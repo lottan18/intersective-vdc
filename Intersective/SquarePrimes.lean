@@ -1,11 +1,11 @@
 import ExternalPNT.ArithmeticProgressionChebyshevPNT
 
 /-!
-# Appendix B.2 and the prime product in §9
+# The product of primes congruent to three modulo four
 
 The arithmetic input comes from the squares archive. We first obtain the
-counting form of the fixed-progression PNT. The proof of Lemma B.2 starts
-from that counting form, applies partial summation, and splits at √y.
+counting form of the fixed-progression PNT. We then apply partial
+summation and split the integral at √y.
 -/
 
 namespace Intersective
@@ -36,7 +36,7 @@ private theorem squarePrimes_theta :
 
 open MeasureTheory
 
-/-- The function π₃ from Appendix B.2. -/
+/-- The counting function π₃ for primes congruent to three modulo four. -/
 noncomputable def squarePrimeCount (y : ℝ) : ℝ := (squarePrimes y).card
 
 /- The archive supplies the PNT in its log-weighted form. To state the input in
@@ -217,7 +217,7 @@ theorem squarePrimeCount_integral_isLittleO :
   rw [Real.norm_of_nonneg hnn]
   exact hy'.trans (Real.le_norm_self _)
 
-/-- Appendix B.2. The logarithm of the product is asymptotic to y/2. -/
+/-- The logarithm of the product is asymptotic to y/2. -/
 theorem squarePrimes_log_prod :
     (fun y : ℝ => Real.log ((∏ p ∈ squarePrimes y, p : ℕ) : ℝ)) ~[atTop]
       (fun y => y / 2) := by
@@ -236,7 +236,7 @@ theorem squarePrimes_log_prod :
   rw [squarePrimes_log_sum, squarePrimes_partial_summation hy]
   rfl
 
-/-- Section 9. At y = 4 log X, the product Q is eventually larger than X. -/
+/-- At y = 4 log X, the product Q is eventually larger than X. -/
 theorem squarePrimes_product :
     ∀ᶠ X : ℕ in atTop, X < ∏ p ∈ squarePrimes (4 * Real.log X), p := by
   have hquarter : ∀ᶠ y : ℝ in atTop,

@@ -1,7 +1,7 @@
 import Intersective.PairedGlobalCRT
 import Intersective.QuasiUpperSupport
 
-/-! # Section 5. Arbitrary collections of progressions
+/-! # Section 4. Arbitrary collections of progressions
 
 A finite index type permits repeated progressions. The progression
 step, the residue, and the inner collection may vary with v. Neither
@@ -11,7 +11,7 @@ assumed in the circle criterion.
 noncomputable section
 open Finset Real Polynomial
 open Intersective.Paired (avg avg_const)
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 structure Row where
   ι : Type
@@ -42,12 +42,12 @@ theorem T_eq (h : ℤ[X]) (F : Family) (v : ℕ) (a : ℤ) (q : ℕ) [NeZero q] 
     T h F v a q = avg (fun i : (F v).ι => quasiT h ((F v).r i) ((F v).ℓ i) a q) := by
   rw [T,dite_eq_left (NeZero.ne q)]
 
-/-- Equation (5.2) with the common cutoff X. -/
+/-- Equation (4.2) with the common cutoff X. -/
 def BH (h : ℤ[X]) (F : Family) (n₀ : ℕ) (V : ℝ) (w : ℕ → ℝ) (X H θ : ℝ) : ℂ :=
   ∑ v ∈ Icc 1 ⌊V⌋₊, (w v : ℂ) *
     avg (fun i : (F v).ι => quasiSum h ((F v).r i) ((F v).ℓ i) n₀ ⌊X⌋₊ H θ)
 
-/-- Equation (5.4), before dividing by the denominator q. -/
+/-- Equation (4.4), before dividing by the denominator q. -/
 def globalC (h : ℤ[X]) (F : Family) (V : ℕ) (w : ℕ → ℝ) (a : ℤ) (q : ℕ) : ℂ :=
   ∑ v ∈ Icc 1 V, (w v : ℂ) * T h F v a q
 
@@ -121,4 +121,4 @@ theorem globalC_reduce (h : ℤ[X]) (F : Family) (V : ℕ) (w : ℕ → ℝ)
       exact hv.neg
   · simp only [globalC,T_eq,quasiT,Int.cast_natCast,ZMod.natCast_zmod_val]
 
-end Intersective.SectionFive
+end Intersective.SectionFour

@@ -3,7 +3,7 @@ import Intersective.QuasiShift
 import Intersective.QuasiCRTCharacter
 import Intersective.QuasiCRTResidue
 
-/-! # Section 6. Factorization of the progression sums
+/-! # Section 5. Factorization of the progression sums
 
 The numerator chosen at each prime power is independent of both the
 residue and the common difference of the progression.
@@ -44,7 +44,7 @@ theorem quasiT_factorization (h : ℤ[X]) {a : ℤ} {q : ℕ} [NeZero q]
     ZMod.stdAddChar ((A p : ZMod (M p)) * aeval ((r : ZMod (M p)) + v*π x) h)
   rw [map_eval, map_add π, map_mul π, map_natCast π, map_natCast π]
 
-/-- The local factors are the p-adic sums of Section 6, with step p^j
+/-- The local factors are the p-adic sums of Section 5, with step p^j
 where j is the exponent of p in v. -/
 theorem quasiT_local (h : ℤ[X]) (hi : Counting.IsIntersective h)
     {p : ℕ} [Fact p.Prime] (a m : ℕ) {v : ℕ} (hv : 0 < v) :

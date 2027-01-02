@@ -1,7 +1,7 @@
 import Intersective.PrimeResidueCharacters
 
 /-!
-# Appendix B. Finite Parseval and the nonunit contribution in (B.2)
+# Appendix B. Finite Parseval and the nonunit contribution to (9)
 
 Dirichlet characters see only units. To pass from the unit sum to the
 sum over all residue classes we bound the total contribution from
@@ -26,7 +26,7 @@ private theorem hat_conjugate (F : ZMod M → ℂ) (χ : DirichletCharacter ℂ 
       rw [MulChar.map_nonunit _ hnu,mul_zero]
   simp [hat,unitMean_eq_sum,h]
 
-/-- Parseval on the units with the exact normalization of (B.2). -/
+/-- Parseval on the units with the factor 1/φ(M) from (8). -/
 theorem residue_parseval (F : ZMod M → ℂ) :
     (∑ u : ZMod M with IsUnit u, ‖F u‖^2) =
       1 / (M.totient:ℝ) * ∑ χ : DirichletCharacter ℂ M,
@@ -70,7 +70,7 @@ theorem residue_nonunit (N : ℕ) {H : ℝ} (hH : 0 < H) (η : ℝ) :
       · exact fun n hn _ => log_nonneg (by exact_mod_cast (Nat.prime_of_mem_primeFactors hn).one_le)
     _ ≤ _ := primeFactors_log_le (NeZero.pos M)
 
-/-- The first inequality of (B.2). -/
+/-- Combine Parseval on the units with the bound for nonunits. -/
 theorem residue_error_parseval (N : ℕ) {H : ℝ} (hH : 0 < H) (η : ℝ) :
     (∑ u : ZMod M, ‖residueError N H η u‖^2) ≤
       1 / (M.totient:ℝ) * (∑ χ : DirichletCharacter ℂ M,

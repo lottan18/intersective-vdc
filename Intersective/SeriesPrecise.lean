@@ -1,7 +1,7 @@
 import Intersective.SeriesFormulations
 
 /-!
-# The multiplicities in Formulation 3 and the common detector
+# Root multiplicities in the Taylor expansions and the common detector
 
 The vanishing of every lower coefficient and nonvanishing of the next
 one enforces the actual root multiplicity, even at small primes.
@@ -42,7 +42,7 @@ theorem scaled_multiplicity {z u c : ℤ_[p]} {r : ℕ} {P : ℤ_[p][X]}
   obtain ⟨R,hR⟩ := scale_expansion htr u
   exact (leading_unique (mul_ne_zero hq (pow_ne_zero _ hu)) hc (hR.symm.trans he)).1
 
-/-- Formulation 3 with k₁,k₂ written as the two root multiplicities. -/
+/-- The leading-term condition with k₁ and k₂ equal to the root multiplicities. -/
 def TaylorAt (h : ℤ[X]) (p : ℕ) [Fact p.Prime] : Prop :=
   let H := h.map (algebraMap ℤ ℤ_[p])
   ∃ z w u v c : ℤ_[p], aeval z h = 0 ∧ aeval w h = 0 ∧

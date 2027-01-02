@@ -2,10 +2,10 @@ import Intersective.DirectCubeDefs
 import Intersective.SmallComplete
 import Intersective.PrimeProduct
 
-/-! # Section 4. Positivity of the product and truncation for cubes
+/-! # Section 3. Positivity of the product and truncation for cubes
 
 The exponent 1/6 is fixed. For q ≤ V the average is the entire product.
-At larger denominators Lemma 5.5 and the variation estimate of Section 6
+At larger denominators Lemma 4.5 and the variation estimate of Section 5
 bound the omitted terms.
 -/
 noncomputable section
@@ -21,7 +21,7 @@ private theorem positive_product {q : ℕ} {T : ℕ → ℂ}
   congr 1
   exact prod_congr rfl fun p hp => Complex.ext (by simp) (by simp [(hT p hp).1])
 
-/-- When q ≤ V the Section 4 average, normalized by q, is nonnegative real. -/
+/-- When q ≤ V the Section 3 average, normalized by q, is nonnegative real. -/
 theorem complete_small (fac : Factors) {V q : ℕ} [NeZero q] {a : ℤ}
     (hc : a.natAbs.Coprime q) (hv : q ≤ V) :
     ∃ z : ℝ, 0 ≤ z ∧ quasiC (X^3) intersective V (1/6) a q = (z:ℂ) := by
@@ -61,7 +61,7 @@ private theorem error_product (ε : ℝ) (he : 0 < ε) :
     (rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast
       (Nat.prime_of_mem_primeFactors hp).one_le) (by norm_num)))
 
-/-- Lemma 5.5 at exponent σ = 1/6. The reference point is the nonnegative
+/-- Lemma 4.5 at exponent σ = 1/6. The reference point is the nonnegative
 real product of the local stars, divided by q. -/
 theorem complete (fac : Factors) {ε : ℝ} (he : 0 < ε) :
     ∃ L : ℝ, 1 ≤ L ∧ ∀ {V : ℝ}, 0 < V → ∀ {a : ℤ} {q : ℕ} [NeZero q],

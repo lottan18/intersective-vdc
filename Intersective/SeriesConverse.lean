@@ -3,11 +3,11 @@ import Intersective.SeriesUnits
 /-!
 # Recovering formal paths at every prime
 
-The proof in Section 7 already gives a direct construction at the primes
-used in Appendix E. This file also treats a possible nonunit derivative, so
+The proof of Lemma 6.1 gives a direct construction at the primes
+used in Appendix D. This file also treats a possible nonunit derivative, so
 that statements using the earlier first-term formulation can be translated
 in either direction even at exceptional primes. As in the simple-root
-construction in the introduction we scale the parameter to avoid divisions
+construction in Section 9 we scale the parameter to avoid divisions
 in the p-adic integer ring.
 -/
 

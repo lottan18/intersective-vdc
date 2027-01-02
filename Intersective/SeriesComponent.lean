@@ -2,7 +2,7 @@ import Intersective.SeriesDescent
 import Intersective.SeriesUnits
 
 /-!
-# Appendix E. The component of h(X)+h(Y) selected by the two series
+# Appendix D. The component of h(X)+h(Y) selected by the two series
 
 Over the algebraic closure the first partial derivative is h'(f), which
 cannot vanish because h' is nonzero and f is nonconstant. Evaluating the

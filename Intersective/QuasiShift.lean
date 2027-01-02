@@ -1,6 +1,6 @@
 import Intersective.QuasiProgression
 
-/-! # Sections 6 and 7. Translating progressions and shifting the weights -/
+/-! # Sections 5 and 7. Translating progressions and shifting the weights -/
 
 noncomputable section
 open Polynomial Finset PadicInt
@@ -42,7 +42,7 @@ theorem translate_progression (h : ℤ[X]) (r z u a : ℤ_[p]) (j m : ℕ)
   congr 4
   linear_combination -hφ
 
-/-- Equation (localvalue), taking j to be the actual valuation of v. -/
+/-- Equation (4.7), taking j to be the actual valuation of v. -/
 theorem localvalue (h : ℤ[X]) (r z a : ℤ_[p]) {v : ℕ} (hv : v ≠ 0) (m : ℕ)
     (hz : (p : ℤ_[p])^(v.factorization p) ∣ z - r) :
     completeSum (progression h r v) a m =

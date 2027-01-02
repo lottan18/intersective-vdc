@@ -3,10 +3,10 @@ import Intersective.GaloisPrimeCount
 import Intersective.Lifting
 import TauCeti.GroupTheory.Perm.Partition
 
-/-! # Appendix G. Detecting a permutation with no fixed points
+/-! # The polynomial proof of Lemma 10.3. A permutation with no fixed points
 
 Infinitely many bad primes allow us to avoid the finitely many primes
-excluded in Proposition G.1 as well as those dividing the discriminant.
+excluded by `detection` as well as those dividing the discriminant.
 -/
 noncomputable section
 open Filter Finset Polynomial

@@ -1,6 +1,6 @@
 import Intersective.DivisorWeights
 
-/-! The divisor weights from Section 5 in the notation of the
+/-! The divisor weights from (4.3) in the notation of the
 Fan–Lott Gaussian construction. -/
 open Finset
 noncomputable section

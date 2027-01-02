@@ -3,9 +3,8 @@ import Intersective.PairedLocalTransition
 /-!
 # The threshold J at a good prime
 
-For n = j−1, the threshold is the valuation of the constant term
-in (7.6). The first n at which it reaches m is J. Only S_J can be
-left between the vanishing and the full sums.
+For n = j−1, let J be the first n where the valuation threshold reaches m.
+Only S_J can lie between the vanishing and the full sums, as in (7.2) and (8.2).
 -/
 noncomputable section
 open Polynomial Finset
@@ -32,8 +31,8 @@ theorem threshold_cut (m : ℕ) :
     fun n hn => (Nat.find_spec he).trans (D.threshold_increasing.monotone hn),
     fun n hn => lt_of_not_ge (Nat.find_min he hn)⟩
 
-/-- The only possible exception to (7.5) is at n = 0, with no
-preliminary shift. This is precisely the first column of Case 4. -/
+/-- At n = 0 with no preliminary shift, the first column uses
+the pair curve instead of the perturbation. -/
 structure CurveFirst (h : ℤ[X]) (p : ℕ) [Fact p.Prime] (m : ℕ) (z : ℂ) : Prop where
   large : 2^(4*h.natDegree+12) < p
   real : z.im = 0
@@ -53,7 +52,7 @@ theorem curve_first {a m : ℕ} (ha : IsUnit (a : ℤ_[p])) (hm : 0 < m)
 
 variable {a m : ℕ} {U : ℕ → ℂ}
 
-/-- Both alternatives in (7.11), including at j = 1. -/
+/-- The full and vanishing ranges in (7.2) and (8.2), including at j = 1. -/
 theorem shape (ha : IsUnit (a : ℤ_[p])) (hm : 0 < m)
     (hcol : ∀ n, 0 < n + D.e → U (n+1) = (D.column n).average h p a m)
     (hfirst : D.e = 0 → D.d = 0 ∧ CurveFirst h p m (U 1)) (n : ℕ) :
@@ -73,7 +72,7 @@ theorem shape (ha : IsUnit (a : ℤ_[p])) (hm : 0 < m)
   rw [D.threshold_succ] at hlt
   exact (Nat.add_le_add_left D.hs _).trans_lt hlt
 
-/-- Cases 2–4 give a real transition value. For p above 2^(4k)
+/-- At a good prime the transition value is real. For p above 2^(4k)
 we use the monomial estimate, or the curve estimate at j = 1. -/
 theorem good (ha : IsUnit (a : ℤ_[p])) (hm : 0 < m)
     (hcol : ∀ n, 0 < n + D.e → U (n+1) = (D.column n).average h p a m)

@@ -1,7 +1,7 @@
 import Intersective.QuasiCNPrime
 import Intersective.QuasiProgression
 
-/-! # Chen–Nechaev in the form used in Section 6
+/-! # Chen–Nechaev in the form used in Section 5
 
 Choose integer lifts of the coefficients after reducing modulo p^m.
 The constant term contributes a factor of norm one. A nonconstant unit

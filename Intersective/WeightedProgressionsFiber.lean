@@ -1,7 +1,7 @@
 import Intersective.WeightedProgressionsCRT
 
 /-!
-# Lemma 5.4. Multiplicity of the values on one progression
+# Lemma 4.4. Multiplicity of the values on one progression
 
 For d = gcd(ℓ,q), the map x ↦ r + ℓx modulo q visits every value
 congruent to r modulo d exactly d times. We count by translation.

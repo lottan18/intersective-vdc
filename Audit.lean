@@ -68,7 +68,7 @@ run_cmd do
 #print axioms Intersective.quasi_differences
 #print axioms Intersective.theorem1_i_of_bad_primes
 
-/- Section 10.1. -/
+/- Section 11. -/
 #print axioms Intersective.Shifted.mem_R_iff_conjugate
 #print axioms Intersective.Shifted.twoWeights_fourier
 #print axioms Intersective.Shifted.solve_weights
@@ -108,14 +108,14 @@ run_cmd do
 #print Intersective.Shifted.total
 
 #check Intersective.Paper.theorem_1
-#check Intersective.Paper.theorem_2
 #check Intersective.Paper.corollary_1_1
+#check Intersective.Paper.theorem_2
+#check Intersective.Paper.corollary_1_2
 #check Intersective.Paper.theorem_3
 #check Intersective.Paper.theorem_4
 #check Intersective.Paper.theorem_5
-#check Intersective.Paper.theorem_6
-#check Intersective.Paper.corollary_1_2
-#check Intersective.Paper.corollary_1_2_iv
+#check Intersective.Paper.corollary_1_3
+#check Intersective.Paper.corollary_1_3_iv
 #check Intersective.strong_vdc_characterization
 #check Intersective.strong_vdc_characterization_all
 #check Intersective.van_der_corput_iff
@@ -123,14 +123,14 @@ run_cmd do
 #check Intersective.almost_all_savings
 
 #print axioms Intersective.Paper.theorem_1
-#print axioms Intersective.Paper.theorem_2
 #print axioms Intersective.Paper.corollary_1_1
+#print axioms Intersective.Paper.theorem_2
+#print axioms Intersective.Paper.corollary_1_2
 #print axioms Intersective.Paper.theorem_3
 #print axioms Intersective.Paper.theorem_4
 #print axioms Intersective.Paper.theorem_5
-#print axioms Intersective.Paper.theorem_6
-#print axioms Intersective.Paper.corollary_1_2
-#print axioms Intersective.Paper.corollary_1_2_iv
+#print axioms Intersective.Paper.corollary_1_3
+#print axioms Intersective.Paper.corollary_1_3_iv
 #print axioms Intersective.strong_vdc_characterization
 #print axioms Intersective.strong_vdc_characterization_all
 #print axioms Intersective.van_der_corput_iff
@@ -152,10 +152,10 @@ run_cmd do
 #print axioms Intersective.SquareDilation.upper
 #print axioms Intersective.SquareDilation.five_le_V_iff
 #print axioms Intersective.DirectCube.upper
-#print axioms Intersective.SectionFive.proposition_5_3
-#print axioms Intersective.SectionFive.prime_expansion
-#print axioms Intersective.SectionFive.star_finite
-#print axioms Intersective.SectionFive.lemma_5_5
+#print axioms Intersective.SectionFour.proposition_4_3
+#print axioms Intersective.SectionFour.prime_expansion
+#print axioms Intersective.SectionFour.star_finite
+#print axioms Intersective.SectionFour.lemma_4_5
 #print axioms Intersective.CompleteProduct.prime_completeproduct
 #print axioms Intersective.WeightedProgressions.Classes.multiplicative_periodic
 #print axioms Intersective.quasiT_single_factorization
@@ -176,7 +176,7 @@ run_cmd do
 #print axioms Intersective.Shifted.T_eq_zero
 #print axioms Intersective.Shifted.C_expansion
 #print axioms Intersective.Shifted.C_eq_Cstar
-#print axioms Intersective.Shifted.lemma_9_2
+#print axioms Intersective.Shifted.lemma_11_2
 #print axioms Intersective.Shifted.B_divisors
 #print axioms Intersective.Shifted.C_divisors
 #print axioms Intersective.Shifted.principal_divisor_estimate
@@ -214,25 +214,26 @@ run_cmd do
       `Intersective.Galois.bad_density, `Intersective.sharp_lower,
       `Intersective.Sharp.total_loss, `Intersective.Sharp.global_atom,
       `Intersective.symmetry_bounds, `Intersective.pair_average_estimate]),
+    (`Intersective.Paper.corollary_1_1, [`Intersective.cubic_upper, `Intersective.squarefree_series_strong,
+      `Intersective.intersective_cubic_paths, `Intersective.theorem1_ii]),
     (`Intersective.Paper.theorem_2, [
       `Intersective.schmidt_bound, `Intersective.pair_average_estimate,
       `MvPolynomial.norm_sum_phase_of_isAbsolutelyIrreducible]),
+    (`Intersective.Paper.corollary_1_2, [
+      `Intersective.Paper.theorem_2, `Intersective.squarefree_series_strong]),
     (`Intersective.Paper.theorem_3, [`Intersective.Counting.theorem3_real]),
-    (`Intersective.Paper.theorem_4, [`Intersective.cubic_upper, `Intersective.squarefree_series_strong, `Intersective.intersective_cubic_paths, `Intersective.theorem1_ii]),
-    (`Intersective.Paper.theorem_5, [
+    (`Intersective.Paper.theorem_4, [
       `Intersective.Shifted.bakerHarman_of_grh, `Intersective.Shifted.residue_error_sq,
       `Intersective.Shifted.class_error_sq, `Intersective.Shifted.principal_divisor_estimate,
       `Intersective.Shifted.T_prod_progressions, `Intersective.Shifted.least_normalized_sum]),
-    (`Intersective.Paper.theorem_6, [
+    (`Intersective.Paper.theorem_5, [
       `Intersective.shifted_lower_explicit, `Intersective.Shifted.shifted_arithmetic,
       `Intersective.Shifted.farey_sep, `Intersective.Shifted.sfDenoms_card,
       `Intersective.WitnessFourier.convolution, `Intersective.sharp_coefficient,
       `Intersective.shiftKernel_sum_le, `Intersective.shift_numeric]),
-    (`Intersective.Paper.corollary_1_1, [
-      `Intersective.Paper.theorem_2, `Intersective.squarefree_series_strong]),
-    (`Intersective.Paper.corollary_1_2, [
+    (`Intersective.Paper.corollary_1_3, [
       `Intersective.polynomial_differences, `Intersective.vdc_bound]),
-    (`Intersective.Paper.corollary_1_2_iv, [
+    (`Intersective.Paper.corollary_1_3_iv, [
       `Intersective.shifted_prime_differences, `Intersective.vdc_bound])]
   for (target, required) in tests do
     let mut seen : NameSet := {}

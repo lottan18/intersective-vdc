@@ -4,7 +4,7 @@ import Intersective.Walk
 import Intersective.LocalWeights
 import Squares.Polynomial
 
-/-! Section 9. The square lower bound with y = 4 log X, uniform jumps
+/-! The square lower bound with y = 4 log X, uniform jumps
 modulo each prime, and the direct extension F of the Poisson average. -/
 open Finset Real Filter Squares Squares.LowerAnalytic Squares.LowerBound
 noncomputable section
@@ -77,7 +77,7 @@ theorem square_finite {X : ℕ} (hX : 0 < X) {y : ℝ} (hy : 0 ≤ y)
   exact conditional_harnack_transfer_exponential a₀ (F s₀).re (F s).re P.card s _
     (by positivity) (hs₀.trans_le hle) hearly hc hlate
 
-/-- The unnumbered theorem of §10, with the absolute constant 100. -/
+/-- The square lower bound with the absolute constant 100. -/
 theorem square_lower :
     ∀ᶠ N : ℕ in atTop, ∀ (a₀ : ℝ) (a : ℕ → ℝ), IsSquareWitness (Nat.sqrt N) a₀ a →
       exp (-100 * √(log N) * log (log N)) ≤ a₀ := by

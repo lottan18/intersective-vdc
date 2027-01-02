@@ -1,7 +1,7 @@
 import Intersective.ProgressionDepth
 import Intersective.Opposite
 
-/-! §7, Cases 2 and 3. Matched progressions at a good prime. -/
+/-! §§7–8. Matched progressions at a good prime. -/
 noncomputable section
 open Polynomial Finset
 open scoped ComplexConjugate
@@ -67,8 +67,8 @@ lemma expansion_degree {z u c : ℤ_[p]} {k : ℕ} {P : ℤ_[p][X]} (hc : c ≠ 
   simpa using Nat.mul_le_mul
     (natDegree_map_le (f := algebraMap ℤ ℤ_[p]) (p := h)) hdeg
 
-/-- Case 2. The extra d+s factors of p in the base are fixed once
-the local expansion is chosen. This works even if p divides k or j. -/
+/-- At a small good prime, the extra d+s factors of p in the base are fixed
+once the local expansion is chosen. This works even if p divides k or j. -/
 theorem case_two (hs : SymmetricAt h p) :
     ∃ (z w u v c : ℤ_[p]) (k j : ℕ), u ≠ 0 ∧ v ≠ 0 ∧ c ≠ 0 ∧
       k ∈ Icc 1 h.natDegree ∧ j ∈ Icc 1 h.natDegree ∧
@@ -89,7 +89,7 @@ theorem case_two (hs : SymmetricAt h p) :
     (HasDepth.of_ne_zero (Nat.cast_ne_zero.mpr hj.ne')) hk hj le_rfl
     (Nat.le_add_left _ _) ht
 
-/-- Case 3. The unit pair at a large prime allows e = n−1 and s = 1. -/
+/-- The unit pair at a large prime allows e = n−1 and s = 1. -/
 theorem case_three (hs : SymmetricAt h p) (hg : GoodReduction h p) (hlt : h.natDegree < p) :
     ∃ (z w u v c : ℤ_[p]) (k j : ℕ), IsUnit u ∧ IsUnit v ∧ IsUnit c ∧
       k ∈ Icc 1 h.natDegree ∧ j ∈ Icc 1 h.natDegree ∧

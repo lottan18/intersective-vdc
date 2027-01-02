@@ -4,7 +4,7 @@ import Intersective.Results
 import Intersective.PairedUpper
 
 /-!
-# Theorems 3 and 4. Height proportions and the cubic consequence
+# Theorem 3 and Corollary 1.1. Height proportions and the cubic consequence
 
 For each fixed degree, any property shared by all the squarefree intersective
 polynomials fails on at most the exceptional proportion from Theorem 3.
@@ -18,7 +18,7 @@ namespace Intersective
 namespace Counting
 open scoped Classical
 
-/-- Theorem 3 in the current numbering of the paper. -/
+/-- Theorem 3. The squarefree proportion for a real height cutoff. -/
 theorem squarefree_density (k : ℕ) (hk : 2 ≤ k) :
     (fun H : ℝ => squarefreeProportion k ⌊H⌋₊ - 1) =O[atTop] (fun H : ℝ => 1 / H) :=
   theorem3_real k hk
@@ -91,7 +91,7 @@ theorem almost_all_of_curves (k : ℕ) (hk : 2 ≤ k)
 
 end Counting
 
-/-- Theorem 4 from the two curve estimates and the explicit formal paths. -/
+/-- Corollary 1.1 from the two curve estimates and the explicit formal paths. -/
 theorem cubic_saving_of_curves {h : ℤ[X]} (hd : h.natDegree = 3)
     (hi : Counting.IsIntersective h) (schmidt : SchmidtBound) (avg : Paired.AverageEstimate 3) :
     StrongVdC h := by

@@ -1,11 +1,11 @@
 import Intersective.SeriesLift
 
 /-!
-# Theorem 4. Paths for intersective cubics
+# Corollary 1.1. Paths for intersective cubics
 
 A repeated factor has degree one. At the root z of the remaining linear
 factor we either have a triple root, with paths z+t and z−t, or a simple
-root, where the inverse constructed in the introduction applies.
+root, where the inverse constructed in Section 9 applies.
 -/
 
 open Polynomial
@@ -51,7 +51,7 @@ lemma split_cubic_paths {a b c d : ℤ} (ha : a ≠ 0) (hc : IsUnit (c : ℤ_[p]
     · simp [hz']
     · simpa [derivative_mul,hz'] using mul_ne_zero (pow_ne_zero 2 hG) hc.ne_zero
 
-/-- The arithmetic part of Theorem 4, using the explicit series in both cases. -/
+/-- The arithmetic part of Corollary 1.1, using the explicit series in both cases. -/
 theorem intersective_cubic_paths (hd : h.natDegree = 3) (hi : Counting.IsIntersective h) :
     SeriesSymmetry h := by
   by_cases hs : Counting.IsSimple h

@@ -2,7 +2,7 @@ import Intersective.DilationScale
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Section 4. The first square dilation divisible by five
+# Section 3. The first square dilation divisible by five
 
 To distinguish two consecutive integer values of N, we need a few
 extra decimal places. We bound log N using log 2 and log(2^47/N).
@@ -83,7 +83,7 @@ theorem one_le_V {N : ℕ} (hn : 2 ≤ N) : 1 ≤ V N := by
   rw [log_div (by positivity) (by norm_num),log_sqrt hn0.le] at h
   linarith [log_two.2]
 
-/-- The rounded figure 1.63·10¹⁴ in Section 4 has this exact integer
+/-- The rounded figure 1.63·10¹⁴ in Section 3 has this exact integer
 threshold. The weights can first change the sum at 2/5 at this N. -/
 theorem five_le_V_iff (N : ℕ) : 5 ≤ V N ↔ 163434590798497 ≤ N := by
   have hH : 0 ≤ H N := by

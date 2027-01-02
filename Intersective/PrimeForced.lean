@@ -1,6 +1,6 @@
 import Intersective.PrimeWeights
 
-/-! # Section 10.1. Why the divisor totals are forced
+/-! # Section 11. Why the divisor totals are forced
 
 Eliminating S₀ gives total one on multiples of each prime up to V.
 Requiring multiplicativity then gives one on every squarefree divisor.

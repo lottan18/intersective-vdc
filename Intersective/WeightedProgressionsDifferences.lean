@@ -1,15 +1,15 @@
 import Intersective.WeightedProgressionsRows
 
 /-!
-# Section 5. Grouping by the valuation and taking finite differences
+# Section 4. Grouping by the valuation and taking finite differences
 
 The exact weights on the classes νₚ(v) = j are consecutive differences
 of the b's, with b set equal to zero beyond V. Summing by parts gives
-(5.8). Dropping the cutoff gives (5.9) for a stabilizing sequence.
+(4.8). Dropping the cutoff gives (4.9) for a stabilizing sequence.
 -/
 noncomputable section
 open Finset Polynomial
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 variable {p V : ℕ} {w b : ℕ → ℝ} {T₀ S : ℕ → ℂ}
 
 def cutWeight (p V : ℕ) (b : ℕ → ℝ) (j : ℕ) :=
@@ -68,7 +68,7 @@ private theorem summation_parts (B : ℕ → ℝ) (S : ℕ → ℂ) (J : ℕ) :
   simp only [CompleteProduct.diff,mul_sub,sum_sub_distrib]
   ring
 
-/-- Equation (5.8). The finite range contains all j with pʲ ≤ V. -/
+/-- Equation (4.8). The finite range contains all j with pʲ ≤ V. -/
 theorem prime_expansion (hp : p.Prime)
     (hw : ∀ d ∈ Icc 1 V, (∑ v ∈ Icc 1 V with d ∣ v, w v) = b d)
     (hT : ∀ v ∈ Icc 1 V, w v ≠ 0 → T₀ v = S (v.factorization p)) :
@@ -83,7 +83,7 @@ theorem prime_expansion (hp : p.Prime)
   simp only [cutWeight]
   split <;> simp
 
-/-- Equation (5.9) is a finite sum once the local sums have stabilized. -/
+/-- Equation (4.9) is a finite sum once the local sums have stabilized. -/
 theorem star_finite {J : ℕ} (hs : ∀ j, J ≤ j → S j = S J) (p : ℕ) (b : ℕ → ℝ) :
     (∑' j : ℕ, (b (p^j):ℂ)*CompleteProduct.diff S j) =
       ∑ j ∈ range (J+1), (b (p^j):ℂ)*CompleteProduct.diff S j := by
@@ -95,7 +95,7 @@ theorem star_finite {J : ℕ} (hs : ∀ j, J ≤ j → S j = S J) (p : ℕ) (b :
   | succ j =>
     rw [CompleteProduct.diff,hs (j+1) (by omega), hs j (by omega),sub_self,mul_zero]
 
-/-- Equation (5.8) for the actual uniform rows of Sections 7 and 8. -/
+/-- Equation (4.8) for the actual uniform rows of Sections 7 and 8. -/
 theorem paired_expansion {k : ℕ} {F : Paired.Family} (g : Paired.Growth k F)
     (h : ℤ[X]) (p : ℕ) [hp : Fact p.Prime] (a m : ℕ)
     (hw : ∀ d ∈ Icc 1 V, (∑ v ∈ Icc 1 V with d ∣ v, w v) = b d) :
@@ -107,13 +107,13 @@ theorem paired_expansion {k : ℕ} {F : Paired.Family} (g : Paired.Growth k F)
 
 open CompleteProduct
 
-/-- The local error (5.14), with the j = 0 term included. -/
+/-- The local error (4.14), with the j = 0 term included. -/
 def Eρ (ρ : ℝ) (p : ℕ) (b : ℕ → ℝ) (S : ℕ → ℂ) : ℝ :=
   ∑' j : ℕ, (p : ℝ)^((j : ℝ) * ρ) * b (p^j) * ‖diff S j‖
 
-/-- Lemma 5.5 with the two untruncated series in (5.9) and (5.14).
+/-- Lemma 4.5 with the two untruncated series in (4.9) and (4.14).
 Each local sequence may become constant at a different index. -/
-theorem lemma_5_5 {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem lemma_4_5 {ι : Type*} [Fintype ι] [DecidableEq ι]
     {P : ι → ℕ} (hp : ∀ i, (P i).Prime) (hinj : Function.Injective P)
     {U : ι → ℕ → ℂ} (hs : ∀ i, ∃ n, ∀ j, n ≤ j → U i j = U i n)
     {V : ℝ} (hV : 0 < V) {ρ : ℝ} (hρ : 0 < ρ)
@@ -161,4 +161,4 @@ theorem lemma_5_5 {ι : Type*} [Fintype ι] [DecidableEq ι]
   exact prime_completeproduct P U b J hp hinj V hV (le_max_left _ _) ρ hρ w T₀
     hcrt hw hmul hn
 
-end Intersective.SectionFive
+end Intersective.SectionFour

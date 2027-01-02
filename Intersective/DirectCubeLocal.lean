@@ -1,7 +1,7 @@
 import Intersective.DirectCubeSign
 import Intersective.WeightedProgressionsSingle
 
-/-! # Section 4. From cubic prime powers to the full CRT product -/
+/-! # Section 3. From cubic prime powers to the full CRT product -/
 noncomputable section
 open Polynomial Finset
 namespace Intersective.DirectCube

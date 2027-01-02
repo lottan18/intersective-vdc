@@ -3,7 +3,7 @@ import Intersective.QuasiUpperDefs
 
 /-! # Appendix A. Averaging the minor arc estimate
 
-In Section 6 each progression has common difference exactly v, so the
+In Section 5 each progression has common difference exactly v, so the
 sum of |λᵥ| v^(1/(k−1)) is at most V². We use the bound V^(1+k/(k−1))
 of the general argument and the same exponent 1/(8k²) at the end.
 -/

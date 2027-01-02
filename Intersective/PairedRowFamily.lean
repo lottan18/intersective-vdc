@@ -1,7 +1,7 @@
 import Intersective.PairedRowColumn
 
 /-!
-# Section 7.1. The local families at all prime powers
+# Sections 7 and 8. The local families at all prime powers
 
 A single family works for every reduced fraction. A finite maximum
 absorbs the losses at small primes. In addition to the bounds in PairedLocal,
@@ -52,8 +52,8 @@ private theorem rows_of_choices {X₀ : ℕ} (hsmall : ∀ p ∈ B, p ≤ X₀)
     · exact (Nat.lt_irrefl _ hj).elim
     · exact (hC p).2 j
 
-/-- Cases 1–4 with the conclusion of Appendices E and F as the only
-finite-field input apart from Chen–Nechaev. -/
+/-- The local construction uses the pair estimates of Appendices D and E
+and the Chen–Nechaev bound. -/
 theorem ordered_family (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
     (hgood : ∀ (p : ℕ) [Fact p.Prime], p ∉ B → SymmetricAt h p)
     (hA : 0 ≤ A) (hCN : ChenNechaev h.natDegree A)

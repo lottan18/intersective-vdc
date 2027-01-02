@@ -1,6 +1,6 @@
 import Intersective.PairedLocalTransition
 
-/-! # The cosine identity and both inequalities in (7.13) -/
+/-! # The cosine identity and bounds for the monomial average -/
 
 noncomputable section
 open Polynomial Finset Real

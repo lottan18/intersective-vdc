@@ -1,6 +1,6 @@
 import Intersective.QuasiCRTFactors
 
-/-! # Section 4. The dilations for cubes and their complete sums -/
+/-! # Section 3. The dilations for cubes and their complete sums -/
 noncomputable section
 open Polynomial Finset
 namespace Intersective.DirectCube

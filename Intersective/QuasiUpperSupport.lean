@@ -1,7 +1,7 @@
 import Intersective.QuasiUpperDefs
 import Intersective.UpperSupport
 
-/-! # Support of the Section 6 witness
+/-! # Support of the Section 5 witness
 
 The lower cutoff is chosen once, independently of N. The upper cutoff
 is exactly (N/(2aₖ))^(1/k), with an integer part only on the sum.

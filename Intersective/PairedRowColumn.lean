@@ -1,7 +1,7 @@
 import Intersective.PairedLocal
 
 /-!
-# Section 7.1. Reversing an ordered pair in one column
+# Section 7. Reversing an ordered pair in one column
 
 We keep the original first-row indexing throughout. The permutation at each
 prime remembers the second entry, even when two progressions coincide.
@@ -11,7 +11,7 @@ open Polynomial Finset
 open scoped ComplexConjugate
 namespace Intersective.Paired
 
-/-- The size of Cₚ in (7.8), extended by zero away from primes. -/
+/-- The size of the pair set for h(X) + h(Y) = 0, extended by zero away from primes. -/
 def curveCount (h : ℤ[X]) (p : ℕ) : ℕ :=
   if hp : p.Prime then
     letI : Fact p.Prime := ⟨hp⟩
@@ -41,7 +41,7 @@ theorem ordered_bad (hb : p ∈ B) (z : ℤ_[p]) (j : ℕ) :
   change Fintype.card Unit = _
   simp [columnCount,hb]
 
-/-- Cases 2 and 3 reverse the order at fixed t. -/
+/-- Reverse the perturbed pair at fixed t. -/
 theorem ordered_perturbation (hb : p ∉ B) (D : Perturbation h p) {n : ℕ}
     (hn : 0 < n + D.e) (hd : ¬ (X₀ < p ∧ n+1 = 1)) :
     Ordered h B X₀ p (n+1) (D.column n) := by
@@ -66,7 +66,7 @@ def exchangePoint {H : (ZMod p)[X]} (z : pairSet H) : pairSet H :=
     exact mem_pairSet.mpr ⟨(add_comm _ _).trans hx, by
       simpa only [Prod.fst_swap,Prod.snd_swap,mul_comm] using hy⟩⟩
 
-/-- Case 4 uses the involution (r,r') ↦ (r',r) of Cₚ. -/
+/-- For the pair curve, use the involution (r,r') ↦ (r',r) of Cₚ. -/
 theorem ordered_curve (hb : p ∉ B) (hlarge : X₀ < p)
     (hne : (pairSet (h.map (algebraMap ℤ (ZMod p)))).Nonempty) :
     Ordered h B X₀ p 1 (onCurve h p hne) := by

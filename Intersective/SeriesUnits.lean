@@ -1,12 +1,12 @@
 import Intersective.SeriesLift
 
 /-!
-# Section 7. A pair whose composite remains nonzero modulo p
+# Lemma 6.1. A pair whose composite remains nonzero modulo p
 
 At a prime of good reduction greater than the degree, normalize the two
 leading coefficients to units. Solve separately for U₁(t), U₂(t), and then
 replace t by t^k₂ and t^k₁. The residue of the resulting common coefficient
-is nonzero, exactly as needed for Appendix E.
+is nonzero, exactly as needed for Appendix D.
 -/
 
 noncomputable section
@@ -97,7 +97,7 @@ theorem SymmetricAt.unit_series (hs : SymmetricAt h p) (hg : GoodReduction h p)
   · rw [hg, expansion_root hj0 hM]
   · rw [heg,ho,map_neg,neg_mul,neg_neg,mul_comm j]
 
-/-- Reduction modulo p of the normalized paths for Appendix E. -/
+/-- Reduction modulo p of the normalized paths for Appendix D. -/
 theorem SymmetricAt.residue_series (hs : SymmetricAt h p) (hg : GoodReduction h p)
     (hlt : h.natDegree < p) :
     ∃ f g : PowerSeries (ZMod p), OppositeSeries h f g := by

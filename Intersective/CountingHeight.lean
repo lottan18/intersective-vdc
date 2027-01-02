@@ -1,7 +1,7 @@
 import Intersective.CountingDefs
 
 /-!
-## Theorem 3, the height estimate used in §8
+## Theorem 3, the height estimate used in §9
 
 The coefficient bound invoked as Gel'fond's lemma is derived from
 the multiplicativity of Mahler measure and Mathlib's two coefficient inequalities.

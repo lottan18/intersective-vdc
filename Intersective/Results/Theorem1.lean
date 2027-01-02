@@ -1,6 +1,6 @@
 import Intersective.Classification
 
-/-! # Theorem 1 · The two rates of decay (§§5, 7, 9) -/
+/-! # Theorem 1 · The two rates of decay (§§5, 7, 10) -/
 noncomputable section
 open Filter Polynomial Real
 open scoped Classical

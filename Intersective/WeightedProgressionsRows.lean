@@ -2,10 +2,10 @@ import Intersective.WeightedProgressionsCharacter
 import Intersective.PairedGlobal
 
 /-!
-# Equations (5.7) and (5.11) for the progression families
+# Equations (4.7) and (4.11) for the progression families
 
 The average over all choices in a row is the product measure of
-Lemma 5.4 with uniform local weights. In particular, the progression
+Lemma 4.4 with uniform local weights. In particular, the progression
 through a different prime can be discarded before evaluating the sum.
 -/
 noncomputable section
@@ -61,10 +61,10 @@ theorem T_row (g : Growth k F) (h : ℤ[X]) (v : ℕ) (a : ℤ) (q : ℕ) [NeZer
   rw [rowClasses_step (F:=F) (v:=v) x, rowClasses_residue g x]
   rfl
 
-/-- Equation (5.7) with the exact exponent νₚ(v). -/
+/-- Equation (4.7) with the exact exponent νₚ(v). -/
 theorem T_primary (g : Growth k F) (h : ℤ[X]) (v : ℕ) (p : ℕ) [hp : Fact p.Prime]
     (a m : ℕ) :
-    SectionFive.T h (rows F) v a (p^m) = S h F p a m (v.factorization p) := by
+    SectionFour.T h (rows F) v a (p^m) = S h F p a m (v.factorization p) := by
   rw [rows_T,T_row g]
   let D := rowClasses F v
   by_cases hv : p ∈ v.primeFactors
@@ -90,7 +90,7 @@ theorem T_primary (g : Growth k F) (h : ℤ[X]) (v : ℕ) (p : ℕ) [hp : Fact p
       pow_zero,avg_const]
     simp [quasiT,polynomialPhase]
 
-/-- Equation (5.11). All numerators are chosen before any dilation. -/
+/-- Equation (4.11). All numerators are chosen before any dilation. -/
 theorem T_factors_progressions (h : ℤ[X]) (g : Growth k F) : Factors h F (T h F) := by
   intro a q _ hcop
   obtain ⟨A,hA,hcrt⟩ := polynomial_product h hcop

@@ -1,6 +1,6 @@
 import Intersective.PrimeWeights
 
-/-! # Section 10.1. The complete sum estimate at every denominator
+/-! # Section 11. The complete sum estimate at every denominator
 
 The finite product argument uses only independence, local estimates,
 and vanishing at prime squares. The bounds below are uniform in V.

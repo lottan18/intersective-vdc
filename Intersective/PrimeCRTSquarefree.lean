@@ -1,6 +1,6 @@
 import Intersective.PrimeCRTProduct
 
-/-! # Section 10.1 and Appendix B. Squarefree denominators
+/-! # Section 11 and Appendix B. Squarefree denominators
 
 The weighted average gives the local factor S₁ when the prime divides
 the dilation and S₀ otherwise. Replacing the weight U by U−1 leaves

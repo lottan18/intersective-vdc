@@ -31,18 +31,18 @@ theorem quasi_inputs_of_bourgain (h : ℤ[X]) (hk : 2 ≤ h.natDegree)
     (quasi_minor_average (-h) hk' ha' hi' hb')
   simpa only [QuasiInputs, natDegree_neg, freqs_values_neg] using hneg
 
-/-- Section 6, with the Weyl inequality stated as a hypothesis. -/
+/-- Section 5, with the Weyl inequality stated as a hypothesis. -/
 theorem quasi_upper_of_bourgain (h : ℤ[X]) (hk : 2 ≤ h.natDegree)
     (hi : Counting.IsIntersective h) (hb : BourgainWeyl h.natDegree) :
     QuasiBound h :=
   quasi_bound h hk (quasi_inputs_of_bourgain h hk hi hb)
 
-/-- All the inputs to the circle-method criterion for the Section 6 progressions. -/
+/-- All the inputs to the circle-method criterion for the Section 5 progressions. -/
 theorem quasi_inputs (h : ℤ[X]) (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h) :
     QuasiInputs h :=
   quasi_inputs_of_bourgain h hk hi (bourgainWeyl hk)
 
-/-- The Section 6 estimate, for every intersective polynomial of degree at least two. -/
+/-- The Section 5 estimate, for every intersective polynomial of degree at least two. -/
 theorem quasi_upper (h : ℤ[X]) (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h) :
     QuasiBound h :=
   quasi_bound h hk (quasi_inputs h hk hi)

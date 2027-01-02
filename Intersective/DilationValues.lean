@@ -1,7 +1,7 @@
 import Intersective.QuasiUpperDefs
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-! # Section 4. Two small complete sums before the dilations take effect -/
+/-! # Section 3. Two small complete sums before the dilations take effect -/
 noncomputable section
 open Polynomial Finset Real
 open scoped ComplexConjugate

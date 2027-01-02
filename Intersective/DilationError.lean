@@ -1,6 +1,6 @@
 import Intersective.DilationSector
 
-/-! # Section 4. The Poisson error and the Gaussian tail -/
+/-! # Section 3. The Poisson error and the Gaussian tail -/
 noncomputable section
 open Real Filter Squares Squares.Gaussian Squares.UpperConstruction
 namespace Intersective.SquareDilation

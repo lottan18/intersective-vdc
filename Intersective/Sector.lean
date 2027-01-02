@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
-/-! §§10–12. Herron's planar comparison on the positive real segment.
+/-! §10. Herron's planar comparison on the positive real segment.
 We prove the required case from Schwarz's lemma. The integration of the
 logarithmic derivative bound is written as monotonicity of the two primitives. -/
 open Real Set

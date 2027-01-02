@@ -2,7 +2,7 @@ import Intersective.ReductionDefs
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-!
-## Appendix G. The exceptional primes for an integral polynomial
+## Appendix F. The exceptional primes for an integral polynomial
 
 Take one irreducible factor of the primitive part at a time. Over ℚ it
 is coprime to its derivative and to the complementary factor with its

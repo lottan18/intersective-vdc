@@ -1,6 +1,6 @@
 import Intersective.Walk
 
-/-! # Section 10. The late-time estimate on the grid modulo Q
+/-! # The late-time estimate for the iterated lower bound on the grid modulo Q
 
 The real part of the grid Fourier coefficient suffices, since both the
 cosine sum and the multiplier exp(-M(r)s) are even.

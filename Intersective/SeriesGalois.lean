@@ -5,7 +5,7 @@ import Intersective.Opposite
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 /-!
-# Appendix G. From the two leading terms to equation (G.4)
+# From the leading terms to the p-adic analogue of (6.1)
 
 For p outside the finite set of primes of bad reduction and those dividing
 the leading coefficient, all rational p-adic roots are integral and their
@@ -80,7 +80,7 @@ lemma gcd_solution {K : Type} [Field K] {a b u v : K}
     Nat.div_mul_cancel (Nat.gcd_dvd_left r s), div_eq_div_iff (pow_ne_zero _ hu) hb,
     neg_mul,he,neg_neg,mul_comm]
 
-/-- Equation (G.4) forces t to be a unit. -/
+/-- The p-adic gcd equation forces t to be a unit. -/
 lemma gcd_unit {a b : ℤ_[p]} (ha : IsUnit a) (hb : IsUnit b) (hr : 0 < r)
     {t : ℚ_[p]} (ht : t ^ Nat.gcd r s =
       -(algebraMap ℤ_[p] ℚ_[p] a) / algebraMap ℤ_[p] ℚ_[p] b) :
@@ -115,7 +115,7 @@ lemma gcd_scalings {a b : ℤ_[p]} {T : ℤ_[p]ˣ} (he : (T : ℤ_[p]) ^ Nat.gcd
   refine ⟨U,V,U.isUnit,V.isUnit,?_⟩
   rw [← hid', ← mul_assoc, mul_comm b, he, neg_mul, neg_neg]
 
-/-- The direction from the first two Taylor terms to (G.4). -/
+/-- The direction from the leading Taylor terms to the p-adic gcd equation. -/
 theorem solvable_of_symmetric (hg : GoodReduction h p) (hs : SymmetricAt h p) :
     Solvable h ℚ_[p] := by
   obtain ⟨x,y,a,b,u,v,r,s,hr,hs,P,Q,ha,hb,hu,hv,hP,hQ,ho⟩ := hs.unit_pair hg
@@ -145,7 +145,7 @@ theorem symmetric_of_solvable (hl : IsUnit (h.leadingCoeff : ℤ_[p]))
     r,s,hr',hs',L,M,hL,?_⟩
   rw [hM,ho,map_neg,neg_mul,neg_neg]
 
-/-- The equivalence in Appendix G outside a finite set of primes. -/
+/-- The equivalence of the leading-term and gcd conditions outside finitely many primes. -/
 theorem solvable_iff (hn : h ≠ 0) :
     ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], Solvable h ℚ_[p] ↔ SymmetricAt h p := by
   filter_upwards [good_reduction hn,eventually_int_nonzero (leadingCoeff_ne_zero.mpr hn)] with p hg hp

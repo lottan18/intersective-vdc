@@ -3,7 +3,7 @@ import Intersective.PairDescent
 import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
-# Appendix E. Descending the unique component through a pair of paths
+# Appendix D. Descending the unique component through a pair of paths
 
 Evaluation at the two power series takes values in a domain. If the first
 partial derivative does not vanish there, precisely one irreducible factor

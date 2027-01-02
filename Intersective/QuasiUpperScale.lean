@@ -3,7 +3,7 @@ import Intersective.QuasiUpperCut
 /-! # Major arc costs at the cutoffs
 
 The bound Y V^(k+1) ≤ X^(11/12) applies even with the cost allowed
-for general progressions in Section 5. Rounding X in the end of the
+for general progressions in Section 4. Rounding X in the end of the
 sum only changes the constant in the exponentially small tail.
 -/
 noncomputable section

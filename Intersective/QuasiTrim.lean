@@ -1,7 +1,7 @@
 import Intersective.QuasiRange
 
-/-! Section 6. The global truncation estimate from the finite CRT product,
-the prime-power estimates, and the second sum in Appendix B.1. -/
+/-! Section 5. The global truncation estimate from the finite CRT product,
+the prime-power estimates, and the sum over primes dividing q after (5.8). -/
 open Real Finset
 noncomputable section
 namespace Intersective

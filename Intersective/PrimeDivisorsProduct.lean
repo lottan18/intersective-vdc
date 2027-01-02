@@ -57,7 +57,7 @@ theorem prod_U_pairWeight {v : ℕ} (hv : Squarefree v) (m : ℕ) :
   rw [he]
   exact prod_congr rfl fun p hp => by rw [ZMod.cast_natCast (Nat.dvd_of_mem_primeFactors hp),U]
 
-/-- The first divisor expansion on page 49. -/
+/-- The divisor expansion of g_d in Appendix B. -/
 theorem g_expansion {d : ℕ} (hd : Squarefree d) (m : ℕ) :
     g d m = ∑ v ∈ d.divisors, (moebius (d/v):ℂ) * v.totient * pairWeight v (m:ZMod v) := by
   rw [g,product_sub_one_divisors hd (fun s => (U s m:ℂ))]

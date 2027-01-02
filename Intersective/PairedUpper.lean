@@ -6,14 +6,14 @@ import Intersective.QuasiUpper
 
 /-! # Sections 7 and 8 from the two finite-field estimates
 
-Only the fourth case calls the estimates from Appendices E and F.
+The first column at large primes uses the estimates from Appendices D and E.
 The same σ and the same constant Aₖ are used for both upper bounds.
 -/
 noncomputable section
 open Polynomial Real
 namespace Intersective.Paired
 
-/-- The bound in Corollary F.1, before inserting the point count. -/
+/-- A bound for the average in Corollary E.1 before inserting the point count. -/
 def AverageEstimate (k : ℕ) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (h : (ZMod p)[X]),
     4*k^2 < p → h.derivative ≠ 0 → h.natDegree ≤ k → ∀ a : ZMod p, a ≠ 0 →

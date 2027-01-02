@@ -1,12 +1,12 @@
 import Intersective.GaloisSeries
 
 /-!
-# Section 2. The Galois formulation of symmetry
+# The Galois criterion from the October 14 draft
 
 The multiplicity at a root is the order of the first nonzero Taylor
 coefficient, whose value in characteristic zero is the corresponding
 derivative divided by the factorial. For each individual automorphism
-the first formulation asks for a triple over its fixed field.
+the criterion asks for a triple over its fixed field.
 -/
 open Polynomial Finset
 noncomputable section
@@ -15,7 +15,7 @@ namespace Intersective.Galois
 variable {h : ℤ[X]} {K : Type} [Field K] [CharZero K]
 
 omit [CharZero K] in
-/-- The Taylor order used in Appendix G agrees with root multiplicity. -/
+/-- The Taylor order used in Appendix F agrees with root multiplicity. -/
 theorem Root.multiplicity {z : K} {r : ℕ} (hz : Root h r z) :
     (h.map (algebraMap ℤ K)).rootMultiplicity z = r := by
   let H := h.map (algebraMap ℤ K)
@@ -40,7 +40,7 @@ theorem Root.multiplicity {z : K} {r : ℕ} (hz : Root h r z) :
     rw [← he,ht,coeff_X_pow_mul',ite_eq_left le_rfl,Nat.sub_self,taylor_coeff_zero] at h0
     exact hnd (dvd_iff_isRoot.mpr h0)
 
-/-- The quotient h⁽ʳ⁾(z) / r! in the first formulation. -/
+/-- The quotient h⁽ʳ⁾(z) / r! in the fixed-triple criterion. -/
 def derivativeQuotient (h : ℤ[X]) (z : K) (r : ℕ) : K :=
   aeval z ((derivative^[r]) h) / r.factorial
 
@@ -75,7 +75,7 @@ theorem rootPair_iff (hn : h ≠ 0) {z w t : K} : RootPair h z w t ↔ Valid h z
     rw [zero_pow (Nat.gcd_pos_of_pos_left s hr0).ne'] at he
     exact div_ne_zero (neg_ne_zero.mpr hrz.2) hsw.2 he.symm
 
-/-- Formulation 1. The triple may depend on σ. -/
+/-- The fixed triple may depend on σ. -/
 def FixedTriples (h : ℤ[X]) : Prop :=
   ∀ σ : Closure ≃ₐ[ℚ] Closure, ∃ z w t : Closure,
     σ z = z ∧ σ w = w ∧ σ t = t ∧ RootPair h z w t
@@ -96,8 +96,7 @@ theorem fixed_triples_iff (hn : h ≠ 0) :
   · rintro ⟨z,w,t,hr⟩
     exact ⟨z,w,t,z.property,w.property,t.property,(rootPair_iff hn).mpr ((valid_map φ).mpr hr)⟩
 
-/-- Once a single polynomial has been chosen as in Appendix G, the same
-polynomial detects the fixed triples for every automorphism. -/
+/-- One auxiliary polynomial detects the fixed triples for every automorphism. -/
 theorem fixed_triples_detector (hn : h ≠ 0) {f : ℤ[X]}
     (he : ∀ (K : Type) [Field K] [CharZero K], Solvable h K ↔ ∃ x : K, aeval x f = 0) :
     FixedTriples h ↔ ∀ σ : Closure ≃ₐ[ℚ] Closure, ∃ x : Closure, σ x = x ∧ aeval x f = 0 := by

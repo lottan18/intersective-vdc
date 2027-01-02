@@ -3,7 +3,7 @@ import Intersective.SeriesCoordinates
 import PaperLib.AlgebraicGeometry.LangWeilHypersurface.PlaneCurveBridge
 
 /-!
-# Appendix E. The plane-curve count from the proved uniform affine Weil bound
+# Appendix D. The plane-curve count from the proved uniform affine Weil bound
 
 Use the coordinate bijection (x,y) ↔ ![x,y]. PaperLib's absolutely
 irreducible plane-curve estimate gives the admissible constant 2k²+1.
@@ -44,7 +44,7 @@ theorem schmidt_bound : SchmidtBound := by
   have hs := pow_le_pow_left₀ (by positivity) (Nat.cast_le (α := ℝ) |>.mpr hk) 2
   linarith
 
-/-- Lemma E.1 with the estimate |Cₚ| ≥ p/2 at all sufficiently large primes. -/
+/-- The pair count of Lemma D.1 for j = 1, using the weaker cutoff |Cₚ| ≥ p/2. -/
 theorem series_pair_count (k : ℕ) :
     ∃ X₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime] (h : ℤ[X]),
       X₀ < p → h.natDegree ≤ k → h.natDegree < p → SeriesSymmetricAt h p → GoodReduction h p →

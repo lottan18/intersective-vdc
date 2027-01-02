@@ -2,12 +2,12 @@ import Intersective.DirectCubeDefs
 import Intersective.QuasiUpperSupport
 import Intersective.QuasiMajorIntegral
 
-/-! # Section 4. The dilation witness and the argument of its integral -/
+/-! # Section 3. The dilation witness and the argument of its integral -/
 noncomputable section
 open Finset Real Polynomial
 namespace Intersective.DirectCube
 
-/-- The sum in Section 4, with n = vx. The integer part is taken only at
+/-- The sum in Section 3, with n = vx. The integer part is taken only at
 the endpoints of the sums. -/
 def witness (V Y H θ : ℝ) : ℂ :=
   ∑ v ∈ Icc 1 ⌊V⌋₊, (quasiWeight ⌊V⌋₊ (1/6) v : ℂ) *

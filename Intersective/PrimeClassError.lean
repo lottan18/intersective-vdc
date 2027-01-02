@@ -13,7 +13,7 @@ namespace Intersective.Shifted
 
 variable {q d r : ℕ} {a : ℤ}
 
-/-- The identity at the bottom of page 49. -/
+/-- Group the terms in the error in (9) by residue class modulo dr. -/
 theorem group_classes (N : ℕ) (H η : ℝ) [NeZero d] [NeZero r] (hq : 0 < q)
     (hm : d.lcm q ∣ d*r) :
     part N H (a/(q:ℝ)+η) d - principal a q d * integral H η =

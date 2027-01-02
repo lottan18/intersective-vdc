@@ -1,6 +1,6 @@
 import Intersective.WeightedProgressions
 
-/-! # Lemma 5.4 at a single prime power -/
+/-! # Lemma 4.4 at a single prime power -/
 noncomputable section
 open Finset
 namespace Intersective.WeightedProgressions.Classes

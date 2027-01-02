@@ -1,6 +1,6 @@
 import Intersective.PrimeMinor
 
-/-! # Section 10.1. Combining the major and minor arcs -/
+/-! # Section 11. Combining the major and minor arcs -/
 
 noncomputable section
 open Filter Finset Real

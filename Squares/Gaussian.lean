@@ -88,7 +88,7 @@ lemma half_power_arg {z : ℂ} (hz : 0 < z.re) :
     norm_num
     linarith [Real.pi_pos]
 
-/-- The strict sector assertion used in the last section of the manuscript. -/
+/-- The strict sector bound for the Gaussian integral in Section 3. -/
 theorem integral_arg_bound {H : ℝ} (hH : 0 < H) (η : ℝ) :
     |Complex.arg (oscillatoryIntegral H η)| < Real.pi / 4 := by
   rw [integral_formula hH, half_power_arg (ratio_re_pos hH η), abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]

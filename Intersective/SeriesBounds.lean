@@ -1,19 +1,18 @@
 import Intersective.SeriesComponent
 
 /-!
-# Appendices E and F. Bounds for the pair average in Case 4
+# Appendices D and E. Bounds for the pair average on h(X) + h(Y) = 0
 
 The point count gives at least p/2 admissible pairs after increasing X₀
-in terms of k. We give the deduction both from the normalized estimate (F.1)
-and directly from the statement of Lemma F.1, including the positive degree
-hypotheses on both polynomials.
+in terms of k. We use either a bound for the average in Corollary E.1 or
+Theorem E.1 with its positive degree hypotheses on both polynomials.
 -/
 
 noncomputable section
 open Finset Polynomial Real
 namespace Intersective
 
-/-- Chalk–Smith as in Lemma F.1, with d₁ and d₂ both positive. -/
+/-- Chalk–Smith as in Theorem E.1, with d₁ and d₂ both positive. -/
 def ChalkSmithEstimate : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (ψ f : PlanePoly (ZMod p)),
     0 < ψ.totalDegree → 0 < f.totalDegree →
@@ -50,7 +49,7 @@ lemma pairPhase_degree_pos (hd : h.derivative ≠ 0) {a : ZMod p} (ha : a ≠ 0)
   exact mul_ne_zero ((map_ne_zero_iff _ (MvPolynomial.C_injective (Fin 2) (ZMod p))).mpr ha)
     (coord_derivative_ne_zero hd) hh
 
-/-- Apply Lemma F.1 to h(X)+h(Y) with the phase a h(X). -/
+/-- Apply Theorem E.1 to h(X)+h(Y) with the phase a h(X). -/
 theorem allPairs_bound_of_estimate (bombieri : ChalkSmithEstimate) (hd : h.derivative ≠ 0)
     (hk : h.natDegree ≤ k) {a : ZMod p} (ha : a ≠ 0) :
     ‖∑ z ∈ allPairs h, ZMod.stdAddChar (a * h.eval z.1)‖ ≤
@@ -68,7 +67,7 @@ theorem allPairs_bound_of_estimate (bombieri : ChalkSmithEstimate) (hd : h.deriv
   have hm := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   nlinarith [Nat.cast_nonneg (α := ℝ) (pairCurve h).totalDegree]
 
-/-- Equation (F.1) after removing the pairs with a critical coordinate. -/
+/-- Bound the average in (10) after removing pairs with a critical coordinate. -/
 theorem pairAverage_bound_of_estimate (bombieri : ChalkSmithEstimate) (hd : h.derivative ≠ 0)
     (hk : h.natDegree ≤ k) {a : ZMod p} (ha : a ≠ 0) :
     ‖pairAverage h a‖ ≤ 6 * (k : ℝ)^2 * √p / (pairSet h).card := by
@@ -91,7 +90,7 @@ theorem pairAverage_bound_of_estimate (bombieri : ChalkSmithEstimate) (hd : h.de
 
 end
 
-/-- Appendix E. The count is uniform over all the admissible primes. -/
+/-- Appendix D. The count is uniform over all the admissible primes. -/
 theorem case_four_count (schmidt : SchmidtBound) (k : ℕ) :
     ∃ X₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime] (h : ℤ[X]),
       X₀ < p → h.natDegree ≤ k → h.natDegree < p → SymmetricAt h p → GoodReduction h p →
@@ -109,7 +108,7 @@ theorem case_four_count (schmidt : SchmidtBound) (k : ℕ) :
     exact (hN.trans (Nat.cast_lt.mpr hNp)).le
   nlinarith only [mul_le_mul_of_nonneg_right hle (sqrt_nonneg p),sq_sqrt hpos]
 
-/-- Case 4 follows on inserting the normalized estimate from Appendix F. -/
+/-- Combine the point count with the pair average bound from Appendix E. -/
 theorem case_four_of_average (schmidt : SchmidtBound) (k : ℕ)
     (hAvg : ∀ (p : ℕ) [Fact p.Prime] (h : (ZMod p)[X]),
       4*k^2 < p → h.derivative ≠ 0 → h.natDegree ≤ k →
@@ -132,7 +131,7 @@ theorem case_four_of_average (schmidt : SchmidtBound) (k : ℕ)
   rw [div_le_div_iff₀ hcp (sqrt_pos.mpr hpp), mul_assoc, ← sq, sq_sqrt hpp.le]
   linarith only [mul_le_mul_of_nonneg_left hc (by positivity : 0 ≤ 12 * (k : ℝ)^2)]
 
-/-- Case 4 with precisely the hypotheses of the two quoted estimates. -/
+/-- The pair estimate assuming Theorems D.1 and E.1. -/
 theorem case_four_bounds (schmidt : SchmidtBound) (bombieri : ChalkSmithEstimate) (k : ℕ) :
     ∃ X₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime] (h : ℤ[X]),
       X₀ < p → h.natDegree ≤ k → h.natDegree < p → SymmetricAt h p → GoodReduction h p →

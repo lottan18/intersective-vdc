@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Nat.Squarefree
 
 /-!
-# Section 10.1. Weights and complete sums for shifted primes
+# Section 11. Weights and complete sums for shifted primes
 
 The weight is extended by zero at the two excluded parameters. At 2
 the two excluded parameters agree, so this prime has its own formula.

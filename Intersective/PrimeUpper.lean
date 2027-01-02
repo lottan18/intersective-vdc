@@ -3,7 +3,7 @@ import Intersective.PrimeUniform
 import Intersective.PrimeCRTSmoothed
 import Intersective.PrimeProgression
 
-/-! # Section 10.1. The shifted-prime bound
+/-! # Section 11. The shifted-prime bound
 
 The theorems here isolate the precise analytic input from Baker and
 Harman. The GRH deduction is upstream of that input and is checked
@@ -46,7 +46,7 @@ theorem least_normalized_sum (N : ℕ) {L : ℝ} (hl : 0 ≤ L)
         ∀ θ : ℝ, cosineSum (freqs primes N) id b (E / (E + (witnessSum N 0).re)) θ =
           (E + (witnessSum N θ).re) / (E + (witnessSum N 0).re) := by
   obtain ⟨a,ha⟩ : SupportedReal primes N (witnessSum N) := support _ _ _
-  obtain ⟨E,hE⟩ := SectionFive.least_constant (S := freqs primes N) a
+  obtain ⟨E,hE⟩ := SectionFour.least_constant (S := freqs primes N) a
   have h : IsLeast {e : ℝ | 0 ≤ e ∧ ∀ θ, -e ≤ (witnessSum N θ).re} E := by
     simpa only [ha] using hE
   exact ⟨E,h,h.2 ⟨hl,hB⟩,normalized_sum N h.1.1 h0 h.1.2⟩

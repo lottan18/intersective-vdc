@@ -36,7 +36,7 @@ theorem mem_pairSet_map {h : ℤ[X]} {z : ZMod p × ZMod p} :
   rw [mem_pairSet, derivative_map]
   simp only [eval_map_algebraMap]
 
-/-- The average in Appendix F. -/
+/-- The average in Appendix E. -/
 def pairAverage (h : (ZMod p)[X]) (a : ZMod p) : ℂ :=
   (∑ z ∈ pairSet h, ZMod.stdAddChar (a * h.eval z.1)) / (pairSet h).card
 

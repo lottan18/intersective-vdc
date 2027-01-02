@@ -1,6 +1,6 @@
 import Extended.ShiftedPrimes
 
-/-! # The normalization at zero and the witness from Section 10.1
+/-! # The normalization at zero and the witness from Section 11
 
 The asymptotic at zero is stated for the complex exponential sum.
 In the normalized witness the denominator is real because B_H(0) is real.

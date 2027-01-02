@@ -1,7 +1,7 @@
 import Intersective.PrimeApprox
 import Intersective.PrimeDivisorsSum
 
-/-! # Section 10.1. The major arcs q(1+H|η|) ≤ V² -/
+/-! # Section 11. The major arcs q(1+H|η|) ≤ V² -/
 
 noncomputable section
 open Filter Real Finset

@@ -4,11 +4,11 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
-## Local roots and symmetry (§§1, 3 and 8)
+## Local roots and symmetry (§§1, 6 and 9)
 
 The CRT gives the converse to the p-adic root characterization.
 A simple root gives opposite first-order coefficients for shifts by ±X.
-In the cubic case the same factorization as in §8 leaves a rational root of
+For cubics with a repeated root, factorization gives a rational root of
 odd multiplicity, which is p-adically integral for all large p.
 -/
 noncomputable section
@@ -19,7 +19,7 @@ private lemma aeval_hom {A B : Type*} [CommRing A] [CommRing B]
     (φ : A →+* B) (z : A) (h : ℤ[X]) : aeval (φ z) h = φ (aeval z h) :=
   aeval_algHom_apply φ.toIntAlgHom z h
 
-/-- The converse in the local characterization of intersectivity in §3. -/
+/-- The converse in the local characterization of intersectivity in §1. -/
 theorem intersective_of_padic_roots {h : ℤ[X]}
     (hr : ∀ p : ℕ, ∀ [Fact p.Prime], ∃ z : ℤ_[p], aeval z h = 0) :
     Counting.IsIntersective h := by
@@ -100,7 +100,7 @@ theorem simple_derivative {h : ℤ[X]} (hs : Counting.IsSimple h) {p : ℕ} [Fac
   intro hd
   exact h1 (by rw [derivative_map, he, hd, map_zero])
 
-/-- §8, the first step of Corollary 1.1. -/
+/-- §9, the first step of Corollary 1.2. -/
 theorem squarefree_strong {h : ℤ[X]} (hi : Counting.IsIntersective h)
     (hs : Counting.IsSimple h) : StrongSymmetry h := by
   intro p hp
@@ -134,7 +134,7 @@ private theorem symmetricAt_split_cubic {p : ℕ} [Fact p.Prime] {a b c d : ℤ}
       mul_ne_zero (pow_ne_zero 2 hG) hc.ne_zero,1,1,by decide,by decide,A+B,A-B,?_,?_⟩ <;>
       simp only [he, A, B, map_one, map_neg, map_mul, map_pow] <;> ring
 
-/-- Arithmetic step of Theorem 4. The van der Corput conclusion uses Theorem 1(ii). -/
+/-- Arithmetic step of Corollary 1.1. The van der Corput conclusion uses Theorem 1(ii). -/
 theorem cubic_symmetry {h : ℤ[X]} (hd : h.natDegree = 3) (hi : Counting.IsIntersective h) :
     Symmetry h := by
   by_cases hs : Counting.IsSimple h

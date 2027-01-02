@@ -3,7 +3,7 @@ import Intersective.Witness
 import Mathlib.Analysis.Fourier.AddCircle
 
 /-!
-# The remark after the square lower bound in Section 10
+# A dual lower bound for squares
 
 Integrate the witness against a probability measure on the circle.
 If the Fourier coefficients at its frequencies vanish, the integral is

@@ -2,11 +2,12 @@ import Intersective.GaloisPermutation
 import PaperLib.NumberTheory.Chebotarev.Polynomial.FrobeniusDensity
 import TauCeti.NumberTheory.NumberField.Frobenius.CycleType
 
-/-! # Appendix G. Positive density of the bad primes
+/-! # Appendix F. Positive density of the bad primes
 
-Dedekind's theorem supplies one permutation without a fixed point.
+Lean proves Lemma 10.3 by encoding the triples of Appendix F in a single
+polynomial. Dedekind's theorem supplies one permutation without a fixed point.
 The polynomial Chebotarev density theorem then counts such permutations.
-The exceptional primes in Proposition G.1 do not affect the density. -/
+The finitely many exceptions in `detection` do not affect the density. -/
 noncomputable section
 open Filter Finset Polynomial NumberField Asymptotics
 open IsDedekindDomain (HeightOneSpectrum)
@@ -58,7 +59,7 @@ theorem prime_density_rat {B : ℕ → Prop} {d : ℝ}
   rw [NumberField.Set.hasNaturalDensity_def] at hd
   simpa only [PrimeDensity,primeCount_rat,TauCeti.primeCount_rat_univ] using hd
 
-/-- Lemma 9.3 in relative natural density form. -/
+/-- The positive density used in the proof of Lemma 10.3. -/
 theorem bad_density {h : ℤ[X]} (hn : h ≠ 0) (hs : ¬Symmetry h) :
     ∃ d : ℝ, 0 < d ∧ PrimeDensity (IsBad h) d := by
   obtain ⟨f,hf,hsep,he⟩ := detection hn
@@ -73,8 +74,7 @@ theorem bad_density {h : ℤ[X]} (hn : h ≠ 0) (hs : ¬Symmetry h) :
   rw [heq]
   exact hr
 
-/-- In particular the bad primes occupy a positive proportion in
-(y/2,y] with the asymptotic stated in Appendix G. -/
+/-- An asymptotic formula for the count in (y/2,y] in Lemma 10.3. -/
 theorem bad_band {h : ℤ[X]} (hn : h ≠ 0) (hs : ¬Symmetry h) :
     ∃ d : ℝ, 0 < d ∧ (fun y : ℝ => ((band (IsBad h) y).card : ℝ)) ~[atTop]
       (fun y => d * y / (2 * Real.log y)) := by

@@ -4,7 +4,7 @@ import Intersective.LocalWeights
 
 The set of admissible digits has no opposite pairs and is stable under
 multiplication by nonzero Rth powers.  These are precisely the hypotheses
-used from the bad-primes lemma in this calculation.
+used in Appendix F to bound T_p in Lemma 10.2.
 -/
 
 set_option maxHeartbeats 800000

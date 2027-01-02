@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
-/-! Section 5. Finite Möbius inversion with the order by divisibility
+/-! Section 4. Finite Möbius inversion with the order by divisibility
 reversed. The same construction applies to both upper bounds. -/
 open Finset ArithmeticFunction
 noncomputable section

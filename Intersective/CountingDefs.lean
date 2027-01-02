@@ -3,7 +3,7 @@ import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic
 
 /-!
-Definitions for Theorem 3 of *On the van der Corput property for intersective polynomials*.
+Definitions for Theorem 3 of *On the van der Corput property and forbidden differences*.
 The height is the largest absolute value among the integer coefficients.
 -/
 

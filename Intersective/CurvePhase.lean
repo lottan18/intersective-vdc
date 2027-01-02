@@ -29,7 +29,7 @@ import TauCeti.FieldTheory.FunctionField.PlaneCurve.Basic
 import TauCeti.FieldTheory.FunctionField.PlaneCurve.ConstantField
 
 /-!
-# Appendix F. The polynomial phase on a nonlinear component
+# Appendix E. The polynomial phase on a nonlinear component
 
 For a component of degree d ≥ 2 and a phase H(X₀) of degree at most k,
 the sum of pole orders weighted by residue degrees is at most kd.

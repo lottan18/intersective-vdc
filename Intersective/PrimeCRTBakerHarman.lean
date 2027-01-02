@@ -2,7 +2,7 @@ import Intersective.PrimeParameters
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.DirichletCharacter.Bounds
 
-/-! # Appendix B. The unsmoothed input
+/-! # An unsmoothed estimate for the proof of (7) in Appendix B
 
 `BakerHarman` states precisely the estimate used for the ordinary
 von Mangoldt function. This file declares no axioms. In particular the
@@ -25,7 +25,7 @@ def rawPartial (χ : DirichletCharacter ℂ M) (η X : ℝ) : ℂ :=
 def rawIntegral (χ : DirichletCharacter ℂ M) (η X : ℝ) : ℂ :=
   if χ = 1 then ∫ t in (1:ℝ)..X, quasiPhase (η*t) else 0
 
-/-- The Baker–Harman input in the range used in Appendix B. -/
+/-- The Baker–Harman bound used to derive (7) by partial summation. -/
 def BakerHarman : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ M : ℕ, 0 < M →
     (M:ℝ) ≤ (N:ℝ)^(2/3:ℝ) → ∀ η : ℝ, |η| ≤ (N:ℝ)^(-(1/2:ℝ)) →

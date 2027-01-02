@@ -65,7 +65,7 @@ theorem completeSum_zero_of_shift {F : ℤ_[p][X]} {a : ℤ_[p]} {m : ℕ}
   by_contra hn
   exact hz (mul_left_cancel₀ hn (hsum.trans (mul_one _).symm))
 
-/-- The progression lemma of §7, with a p-adic unit numerator. -/
+/-- The progression sum in (7.17), with a p-adic unit numerator. -/
 theorem progression_sum {F : ℤ_[p][X]} {d : ℕ} {c a : ℤ_[p]}
     (h : LinearPhase F d c) (ha : IsUnit a) (m : ℕ) :
     completeSum F a m = if m ≤ d then

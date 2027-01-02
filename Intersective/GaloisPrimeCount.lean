@@ -2,7 +2,7 @@ import Intersective.FrobenianDensity
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Rat
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
-/-! # Appendix G. Rational prime counts
+/-! # Appendix F. Rational prime counts
 
 We use inclusive cutoffs throughout. The norm identifies the prime ideals
 of ℚ with the rational primes, with no multiplicity. -/

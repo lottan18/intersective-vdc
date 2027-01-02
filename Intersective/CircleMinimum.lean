@@ -1,9 +1,9 @@
 import Intersective.Witness
 
-/-! # The least constant in the normalization in Proposition 5.3 -/
+/-! # The least constant in the normalization in Proposition 4.3 -/
 noncomputable section
 open Real Finset
-namespace Intersective.SectionFive
+namespace Intersective.SectionFour
 
 /-- The real part is a finite cosine polynomial. It assumes its minimum
 on the unit interval, giving the least admissible correction. -/
@@ -53,4 +53,4 @@ theorem witness_minimum (F : Set ℤ) (N : ℕ) (a : ℕ → ℝ)
     exact div_nonneg (by have : -E ≤ P θ := hE.1.2 θ; linarith) hpos.le
   · rw [heq,div_self hpos.ne']
 
-end Intersective.SectionFive
+end Intersective.SectionFour

@@ -4,7 +4,7 @@ import Intersective.PrimeCRTSmoothBounds
 
 /-! # Appendix B. The smoothed character bound
 
-This proves the estimate (sp-character) from the unsmoothed
+Lean derives equation (7) from the unsmoothed
 Baker–Harman estimate, with precisely H = ⌊N/(log N)²⌋ and the ranges
 M ≤ N^(2/3), |η| ≤ N^(−1/2).
 -/

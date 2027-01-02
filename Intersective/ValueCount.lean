@@ -2,7 +2,7 @@ import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
-/-! §10. Counting the nonzero polynomial values in a symmetric interval. -/
+/-! Theorem 1(ii). Counting the nonzero polynomial values in a symmetric interval. -/
 open Filter Polynomial
 namespace Intersective
 
@@ -26,7 +26,7 @@ private theorem input_growth (h : ℤ[X]) (hk : 2 ≤ h.natDegree) :
     simp
   simpa [he, Real.norm_eq_abs] using ht n hn
 
-/-- §10. The number of distinct absolute values in [1,N] is O_h(N^(1/k)).
+/-- The number of distinct absolute values in [1,N] is O_h(N^(1/k)).
 The statement for arbitrary subsets also handles the case of repeated values. -/
 theorem value_count (h : ℤ[X]) (hk : 2 ≤ h.natDegree) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,

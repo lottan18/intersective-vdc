@@ -1,6 +1,6 @@
 import Intersective.Witness
 
-/-! # Section 10. Rescaling after averaging
+/-! # Iterating the averaging step in (10.1) with rescaled frequencies
 
 Averaging over the Q translates retains exactly the frequencies divisible
 by Q. Dividing the surviving frequencies by Q gives the next polynomial.

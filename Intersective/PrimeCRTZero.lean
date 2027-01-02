@@ -3,7 +3,7 @@ import Intersective.PrimeRadical
 /-! # Appendix B. Cancellation for the principal coefficient
 
 For d squarefree and q not squarefree, the same radical shifts as in
-Lemma 10.2 preserve the local factors at all primes dividing d.
+Lemma 11.2 preserve the local factors at all primes dividing d.
 -/
 noncomputable section
 open Finset

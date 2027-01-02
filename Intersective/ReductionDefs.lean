@@ -1,7 +1,7 @@
 import Intersective.SymmetryDefs
 import Mathlib.NumberTheory.Padics.RingHoms
 
-/-! Appendix G. Local expansions at primes of good reduction. -/
+/-! Appendix F. Local expansions at primes of good reduction. -/
 open Polynomial
 namespace Intersective
 

@@ -23,7 +23,7 @@ theorem exponentialPolynomial_real {ι : Type*} (S : Finset ι)
 
 end Squares.LowerAnalytic
 
-/-! The prime-by-prime expansion in §§9 and 10. Keeping the index type
+/-! The prime-by-prime expansion in §10. Keeping the index type
 abstract lets us apply the same calculation to squares and to each P_j. -/
 open Finset Squares.LowerAnalytic
 noncomputable section

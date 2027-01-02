@@ -1,7 +1,7 @@
 import Intersective.Product
 import Intersective.Fourier
 
-/-! §1 and Appendix D. The infimum over witnesses and the maximum
+/-! §1 and Appendix C. The infimum over witnesses and the maximum
 over difference-free subsets of [1,N]. Frequencies are stored by magnitude. -/
 open Finset
 noncomputable section
@@ -66,7 +66,7 @@ theorem max_avoiding (F : Set ℤ) (N : ℕ) :
   obtain ⟨A,hA,h⟩ := exists_mem_eq_sup (s := candidates F N) ⟨∅,he⟩ card
   exact ⟨A,hA,h.symm⟩
 
-/-- Lemma 1, including the infimum and maximum steps. -/
+/-- Lemma 1.1, including the infimum and maximum steps. -/
 theorem vdc_bound (F : Set ℤ) (N : ℕ) (hN : 0 < N) :
     (D F N : ℝ) ≤ 2 * N * delta F N := by
   let _ : NeZero N := ⟨hN.ne'⟩

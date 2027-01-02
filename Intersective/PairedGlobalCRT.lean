@@ -5,7 +5,7 @@ import Intersective.QuasiCRTFactors
 
 An index remembers the choice at every prime dividing v. Repeated
 progressions are retained with their multiplicities. We take the first
-progression in each ordered pair, as in Section 7.1. -/
+progression in each ordered pair, as in Section 7. -/
 noncomputable section
 open Polynomial Finset PadicInt
 namespace Intersective.Paired
@@ -183,7 +183,7 @@ theorem T_eq (h : ℤ[X]) (F : Family) (v : ℕ) (a : ℤ) (q : ℕ) [NeZero q] 
     T h F v a q = avg (fun i : RowChoice F v => quasiT h (rowResidue i) (step i) a q) := by
   rw [T,dite_eq_left (NeZero.ne q)]
 
-/-- Lemma 5.4 for the family of pairs. The numerator A at each prime
+/-- Lemma 4.4 for the family of pairs. The numerator A at each prime
 depends only on a and q, so the same numerators work for every v. -/
 theorem T_factors (h : ℤ[X]) (g : Growth k F) : Factors h F (T h F) := by
   intro a q _ hcop

@@ -2,7 +2,7 @@ import Intersective.CountingSum
 import Intersective.Factors
 
 /-!
-## Theorem 3. Almost every intersective polynomial is squarefree (§8).
+## Theorem 3. Almost every intersective polynomial is squarefree (§9).
 
 For degrees at least three, count the choices in h = g²u by the height of g.
 For quadratics count the choices in h = c(X − a)² by the size of the integral root.

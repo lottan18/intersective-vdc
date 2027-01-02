@@ -1,6 +1,7 @@
 .lake/
 .DS_Store
 __pycache__/
+paper/*.tex
 paper/*.aux
 paper/*.fdb_latexmk
 paper/*.fls

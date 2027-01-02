@@ -7,7 +7,7 @@ import Mathlib.RingTheory.PowerSeries.Expand
 import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
-# Constructing the series of the introduction and Section 7
+# Constructing the series in (1.2) for the proof of Corollary 1.2
 
 The formal implicit equation is solved in the ideal (t) of the series ring.
 The derivative required to be a unit is the coefficient multiplying each
@@ -72,7 +72,7 @@ lemma rescale_constant (a b : R) :
   · subst n; simp
   · simp
 
-/-- The scaling in the introduction clears the denominators of the inverse
+/-- The scaling in Section 9 clears the denominators of the inverse
 even when a = h'(z) is divisible by p. -/
 lemma simplePath {z : R} (hz : aeval z h = 0) :
     ∃ U : PowerSeries R, PowerSeries.constantCoeff U = 0 ∧

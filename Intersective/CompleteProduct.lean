@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic
 
-/-! # Section 5. Truncating the product of local complete sums
+/-! # Section 4. Truncating the product of local complete sums
 
 Use a common finite cutoff J past all nonconstant local differences and
 all valuations of the finitely many v under consideration.

@@ -6,7 +6,7 @@ import Intersective.Results
 open Filter Polynomial Asymptotics
 namespace Intersective
 
-/-- Good reduction and the two uses of lifting in Appendix F.
+/-- Good reduction and lifting for Lemma 6.1 and Appendix F.
 The quantifier over primes excludes a fixed initial interval. -/
 def LiftingInput (h : ℤ[X]) : Prop :=
   ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], CosetDescription h p ∧

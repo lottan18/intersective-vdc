@@ -3,7 +3,7 @@ import Intersective.DilationNumbers
 import Intersective.DilationValues
 import Intersective.DirectCubeDefs
 
-/-! # Section 4. The thresholds in the remark on small denominators -/
+/-! # Section 3. The thresholds in the remark on small denominators -/
 noncomputable section
 open Real Polynomial
 namespace Intersective

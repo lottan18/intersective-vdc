@@ -1,6 +1,6 @@
 import Intersective.PrimeSelection
 
-/-! # Appendix G. Passing from a density asymptotic to a dyadic lower bound -/
+/-! # Appendix F. Passing from a density asymptotic to a dyadic lower bound -/
 
 namespace Intersective
 

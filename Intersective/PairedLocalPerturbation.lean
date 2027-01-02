@@ -2,9 +2,9 @@ import Intersective.ProgressionGood
 import Intersective.ProgressionPairs
 
 /-!
-# Choosing the perturbations in (7.5)
+# Choosing perturbations for the local progression pairs
 
-The parameters depend only on the prime. In Case 2 we move toward the
+The parameters depend only on the prime. At small good primes we move toward the
 roots by a fixed extra number of powers of p. We choose the same simple
 root twice whenever one exists, so that s ≤ k₁ k₂ even for small p.
 -/
@@ -13,8 +13,8 @@ open Polynomial Finset
 namespace Intersective.Paired
 variable {p : ℕ} [hp : Fact p.Prime] {h : ℤ[X]}
 
-/-- The exponent in the base of (7.5) is n + e, where n = νₚ(v) − 1.
-The extra shift e vanishes in Case 3. The two exponents in the perturbations
+/-- The base has exponent n + e, where n = νₚ(v) − 1.
+The extra shift e vanishes at large primes. The two exponents in the perturbations
 are α and β. The depths of u, v and c are i, j and d respectively. -/
 structure Perturbation (h : ℤ[X]) (p : ℕ) [Fact p.Prime] where
   z : ℤ_[p]
@@ -120,7 +120,7 @@ private theorem valuation_small {k : ℕ} (hk : 0 < k) (hl : k < p) :
     simpa using (PadicInt.pow_p_dvd_int_iff (p := p) 1 k).mp (by simpa using hdiv)
   exact Nat.not_dvd_of_pos_of_lt hk hl (by exact_mod_cast hdiv')
 
-/-- The width of the uncertain range in (7.11) is no larger than
+/-- The width of the transition range is no larger than
 the spacing between successive thresholds. -/
 theorem width_le {k l : ℕ} (hk : 0 < k) (hl : 0 < l)
     (h : k = 1 ∧ l = 1 ∨ 2 ≤ k ∧ 2 ≤ l) :

@@ -1,7 +1,7 @@
 import Intersective.ReductionFactors
 import Intersective.ReductionLocal
 
-/-! ## Appendix G. Good reduction outside a finite set of primes -/
+/-! ## Appendix F. Good reduction outside a finite set of primes -/
 open Polynomial Filter
 namespace Intersective
 

@@ -4,9 +4,9 @@ import Intersective.PowerUpper
 /-!
 # Sections 7 and 8 with the ordered pairs retained
 
-The family below has the two-row formulas, the exact cardinalities
-and the pointwise conjugacy (7.1). The very same family satisfies the
-complete sum estimate used in the power bound.
+The two-row formulas, exact cardinalities and conjugacy identities
+(7.1) and (8.1) hold for the same family that gives the complete sum
+estimate used in the power bound.
 -/
 noncomputable section
 open Polynomial Finset Real

@@ -3,8 +3,8 @@ import Intersective.GoodReduction
 import Intersective.Opposite
 import Intersective.Cosets
 
-/-! Appendix G, parts (i) and (ii), and the reduction of (iii) to the
-distribution of primes for the finite polynomial systems. -/
+/-! Lemmas 10.1–10.3. Lift the local roots and reduce the density
+estimate to the distribution of primes for finite polynomial systems. -/
 open Filter Polynomial Real
 namespace Intersective
 

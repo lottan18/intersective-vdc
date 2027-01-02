@@ -1,7 +1,7 @@
 import Intersective.ReductionDefs
 import Mathlib.NumberTheory.Padics.Hensel
 
-/-! Section 7 and Appendix G. Rescaling the leading coefficient and
+/-! Lemma 6.1. Rescaling the leading coefficient and
 lifting an opposite pair. All coefficients and scalings here live in ℤ_[p]. -/
 noncomputable section
 open Polynomial

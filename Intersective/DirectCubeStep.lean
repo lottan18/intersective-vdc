@@ -2,7 +2,7 @@ import Intersective.DirectCubeDefs
 import Intersective.PairedLocalWeil
 
 /-!
-# Section 4. Real cubic sums and descent at a prime power
+# Section 3. Real cubic sums and descent at a prime power
 
 When m > 1 every nonzero class modulo p gives a vanishing sum,
 except possibly for p = 3 and m = 2. This lets us pass from a dilation

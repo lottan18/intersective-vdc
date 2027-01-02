@@ -3,12 +3,12 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.FieldTheory.Perfect
 
-/-! §3 and §8. Integral factorization and the rational repeated root of a quadratic. -/
+/-! §§1 and 9. Integral factorization and the rational repeated root of a quadratic. -/
 open Polynomial Filter Topology
 open scoped nonZeroDivisors
 namespace Intersective.Counting
 
-/-- §3. Compactness gives a p-adic root from the solutions modulo all p-powers. -/
+/-- §1. Compactness gives a p-adic root from the solutions modulo all p-powers. -/
 theorem padic_root {f : ℤ[X]} (hi : IsIntersective f) (p : ℕ) [hp : Fact p.Prime] :
     ∃ z : ℤ_[p], aeval z f = 0 := by
   obtain ⟨z, -, hz⟩ := isCompact_univ.exists_isMinOn
@@ -26,7 +26,7 @@ theorem padic_root {f : ℤ[X]} (hi : IsIntersective f) (p : ℕ) [hp : Fact p.P
   rw [he, inv_pow, ← zpow_natCast, ← zpow_neg, PadicInt.norm_int_le_pow_iff_dvd]
   exact_mod_cast hx
 
-/-- §8. Clear denominators on a repeated factor over ℚ and use Gauss's lemma. -/
+/-- §9. Clear denominators on a repeated factor over ℚ and use Gauss's lemma. -/
 theorem repeated_factor {f : ℤ[X]} (hf : f ≠ 0) (hbad : ¬IsSimple f) :
     ∃ g u : ℤ[X], 1 ≤ g.natDegree ∧ f = g^2*u := by
   have hq : ¬Squarefree (f.map (Int.castRingHom ℚ)) := by

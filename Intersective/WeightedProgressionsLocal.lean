@@ -1,7 +1,7 @@
 import Intersective.WeightedProgressionsFiber
 
 /-!
-# Lemma 5.4. Dependence on the primes dividing one period
+# Lemma 4.4. Dependence on the primes dividing one period
 
 For a fixed period q, the class modulo pᵏ contributes exactly
 p^min(k,νₚ(q)) to the gcd. Removing any class at a prime not dividing
@@ -24,7 +24,7 @@ theorem gcd_power {p q : ℕ} [NeZero q] (hp : p.Prime) (k : ℕ) :
 namespace Classes
 variable {ι : Type} [Fintype ι] (D : Classes ι) {q : ℕ} [NeZero q]
 
-/-- Formula for d on p. 17 of the paper. -/
+/-- Prime factorization of the gcd used to discard irrelevant classes in Lemma 4.4. -/
 theorem gcd_step (x : D.Choice) (q : ℕ) [NeZero q] :
     (D.step x).gcd q = ∏ i, D.p i ^ min (D.k i (x i)) (q.factorization (D.p i)) := by
   classical
@@ -67,7 +67,7 @@ theorem factor_restrict (s : ι → Prop) [DecidablePred s]
 
 variable [DecidableEq ι]
 
-/-- The second assertion of Lemma 5.4. The right side uses only the
+/-- The second assertion of Lemma 4.4. The right side uses only the
 classes and weights at the primes dividing q. -/
 theorem local_average (f : ZMod q → ℂ) :
     D.average (D.factor f) =

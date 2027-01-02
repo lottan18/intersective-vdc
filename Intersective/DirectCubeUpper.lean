@@ -1,12 +1,12 @@
 import Intersective.DirectCubeArcs
 import Intersective.Results
 
-/-! # Section 4. A direct power saving for cubes -/
+/-! # Section 3. A direct power saving for cubes -/
 noncomputable section
 open Finset Filter Real Polynomial
 namespace Intersective.DirectCube
 
-/-- Normalize the Section 4 witness by its mass at zero. -/
+/-- Normalize the Section 3 witness by its mass at zero. -/
 theorem normalized :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ N : ℕ in atTop,
       delta (values (X^3)) N ≤ K * (quasiX (X^3) N)^(-(1/360:ℝ)) := by

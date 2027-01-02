@@ -1,7 +1,7 @@
 import Intersective.SmallSector
 import Intersective.QuasiCN
 
-/-! # Section 4. The square cutoffs
+/-! # Section 3. The square cutoffs
 
 Here N bounds the frequencies. In particular H = √N / log N, and
 the dilation sum ends at the integer part of H^(1/8).

@@ -1,7 +1,7 @@
 import Intersective.Sector
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! §§9 and 10. The two rays, orthogonal projection, and the integral
+/-! §10. The two rays, orthogonal projection, and the integral
 appearing in the statement of Herron's inequality. -/
 open Real Set
 noncomputable section

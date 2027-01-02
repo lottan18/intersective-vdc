@@ -42,7 +42,8 @@ def InQuarterSector (z : ℂ) : Prop := |z.im| ≤ z.re
 theorem quarterSector_re_nonneg {z : ℂ} (hz : InQuarterSector z) : 0 ≤ z.re :=
   (abs_nonneg _).trans hz
 
-/-- The geometric observation used in Section 8, including boundary points. -/
+/-- The sector argument in Section 3, including boundary points.
+See also Section 8 of the Fan–Lott squares manuscript. -/
 theorem quarterSector_mul_re_nonneg {z w : ℂ}
     (hz : InQuarterSector z) (hw : InQuarterSector w) : 0 ≤ (z * w).re := by
   have hmul : |z.im| * |w.im| ≤ z.re * w.re :=

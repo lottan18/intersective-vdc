@@ -1,6 +1,6 @@
 import Intersective.CountingHeight
 
-/-! ## Theorem 3, counting coefficient choices in §8 -/
+/-! ## Theorem 3, counting coefficient choices in §9 -/
 noncomputable section
 open Polynomial Finset
 open scoped Classical

@@ -1,6 +1,6 @@
 import Intersective.PrimeProgression
 
-/-! # Lemma 10.2. Averaging over shifts by the radical
+/-! # Lemma 11.2. Averaging over shifts by the radical
 
 For a squarefree dilation v, d = rad(vq) is a multiple of v. Shifting
 x by j(d/v) preserves the coprimality condition in each progression

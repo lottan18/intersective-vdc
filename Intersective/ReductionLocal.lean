@@ -2,7 +2,7 @@ import Intersective.ReductionDefs
 import Mathlib.NumberTheory.Padics.Hensel
 
 /-!
-## Appendix G. Hensel lifts and unit Taylor coefficients
+## Appendix F. Hensel lifts and unit Taylor coefficients
 
 For a simple residue root the translated polynomial has the form
 X times a polynomial with unit constant term. Raising the factor to

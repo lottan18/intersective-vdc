@@ -1,7 +1,7 @@
 import Intersective.DilationError
 import Intersective.SquareDelta
 
-/-! # Section 4. A Gaussian witness with the paper's dilation weights -/
+/-! # Section 3. A Gaussian witness with the paper's dilation weights -/
 noncomputable section
 open Real Filter Polynomial Finset Squares Squares.UpperConstruction
 namespace Intersective.SquareDilation
@@ -54,7 +54,7 @@ theorem witnesses :
     _ ≤ (2/√π) * (cost * saving c N) + 2 * (2 * saving c N) := by gcongr
     _ = _ := by unfold K; ring
 
-/-- The square bound, proved using the bilateral Gaussian of Section 4. -/
+/-- The square bound, proved using the bilateral Gaussian of Section 3. -/
 theorem upper :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop,
       delta (values (X^2)) N ≤ exp (-c * √(log N)) := by

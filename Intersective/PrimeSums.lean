@@ -2,7 +2,7 @@ import Squares.Chebyshev
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! # Appendix C.1. Weighted prime divisors -/
+/-! # Section 5. Weighted prime divisors -/
 open Finset Real MeasureTheory
 namespace Intersective
 
@@ -78,7 +78,7 @@ theorem prime_divisor_power {q : ℕ} {Y b : ℝ} (hq : 0 < q) (hlog : log q ≤
   exact sum_le_sum fun p hp => mul_le_mul_of_nonneg_right
     (rpow_le_rpow_of_nonpos yp (le_of_not_ge (mem_filter.mp hp).2) hb') (log_natCast_nonneg _)
 
-/-- Equation (cheb1), with a = 1/k. -/
+/-- The logarithmically weighted bound used in Section 5 with a = 1/k. -/
 theorem cheb1 {q : ℕ} {Y L a c : ℝ} (hq : 0 < q) (hlog : log q ≤ Y)
     (hy : 2 ≤ Y) (hL : Y ≤ L) (ha : 0 < a) (ha' : a ≤ 1/2)
     (hc : 0 ≤ c) (hc' : c ≤ a/4) :
@@ -100,7 +100,7 @@ theorem cheb1 {q : ℕ} {Y L a c : ℝ} (hq : 0 < q) (hlog : log q ≤ Y)
   rw [show 1+(c/L^a-a) = c/L^a+(1-a) by ring, rpow_add yp, ← mul_assoc]
   gcongr
 
-/-- Equation (cheb2), splitting at √Y. -/
+/-- The sum of p^(−a) over prime divisors of q, splitting at √Y. -/
 theorem cheb2 {q : ℕ} {Y a : ℝ} (hq : 0 < q) (hlog : log q ≤ Y)
     (hy : 2 ≤ Y) (ha : 0 < a) (ha' : a ≤ 1/2) :
     (∑ p ∈ q.primeFactors, 1 / (p : ℝ)^a) ≤
@@ -155,7 +155,7 @@ theorem cheb2 {q : ℕ} {Y a : ℝ} (hq : 0 < q) (hlog : log q ≤ Y)
     rw [rpow_neg (by positivity), one_div, mul_left_comm]
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- Appendix C.1 with explicit implied constants. -/
+/-- Both prime divisor estimates in Section 5 with explicit constants. -/
 theorem prime_sums {q k : ℕ} {Y L c₀ : ℝ} (hk : 2 ≤ k) (hY : 2 ≤ Y) (hL : Y ≤ L)
     (hc : 0 ≤ c₀) (hc' : c₀ ≤ 1/(4*(k : ℝ))) (hq : 0 < q) (hlog : log q ≤ Y) :
     let a := 1 / (k : ℝ)

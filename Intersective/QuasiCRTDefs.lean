@@ -4,7 +4,7 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import Intersective.DivisorWeights
 import Mathlib.Data.ZMod.QuotientRing
 
-/-! # Section 6. The actual arithmetic progressions and complete sums
+/-! # Section 5. The actual arithmetic progressions and complete sums
 
 One and the same root is used at a given prime for all moduli.
 The value at modulus zero is immaterial. In `quasiC` the factor 1/q

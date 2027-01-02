@@ -2,7 +2,7 @@ import Intersective.QuasiCRTDefs
 import Mathlib.Data.Nat.ChineseRemainder
 
 /-!
-# Lemma 5.4. Independent choices of residue classes
+# Lemma 4.4. Independent choices of residue classes
 
 A finite index type names the primes in S. The modulus at a prime
 may depend on the chosen class, and the weights need not be uniform.

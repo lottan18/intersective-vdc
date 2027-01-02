@@ -3,7 +3,7 @@ import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
-/-! # Section 9. Fourier inversion at a prime congruent to three modulo four
+/-! # The square case. Fourier inversion at a prime congruent to three modulo four
 
 We prescribe the transform first, invert it using the signed quadratic Gauss sum,
 then check nonnegativity throughout the sector.
@@ -21,7 +21,7 @@ def wtFourier (s t : ℝ) (u : ZMod p) : ℂ :=
     (if u = 0 then 1 - ((Real.exp (-s) * Real.cos t : ℝ) : ℂ) else 0) -
     I * ((Real.exp (-s) * Real.sin t : ℝ) : ℂ) * (quadraticChar (ZMod p) u : ℂ)
 
-/-- The real formula obtained by Fourier inversion in Section 9. -/
+/-- The real formula for the square weights obtained by Fourier inversion. -/
 def wt (s t : ℝ) (a : ZMod p) : ℝ :=
   (if a = 0 then Real.exp (-s) * Real.cos t else 0) +
     (1 - Real.exp (-s) * Real.cos t) / p -

@@ -4,8 +4,8 @@ import Intersective.PrimeSelection
 import Intersective.Symmetry
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-/-! Lower bound conditional only on the assertions of the
-bad-prime lemma from Appendix G used by this proof. -/
+/-! Lower bound conditional on the digit and density properties of
+bad primes proved in Appendix F. -/
 open Finset Polynomial Real Filter
 noncomputable section
 namespace Intersective
@@ -15,8 +15,8 @@ def digitExponent (k : ℕ) := (Icc 1 k).lcm id
 theorem digitExponent_pos (k : ℕ) : 0 < digitExponent k :=
   Nat.pos_of_ne_zero (lcm_ne_zero_iff.mpr (fun _ hm => Nat.ne_of_gt (mem_Icc.mp hm).1))
 
-/-- The required direction of (i), assertion (ii) for bad primes,
-and (iii) of the bad-prime lemma. -/
+/-- Disjoint digits (Lemma 10.1), stability under powers as in the proof
+of Lemma 10.2, and the prime count in Lemma 10.3. -/
 structure BadPrimeInput (h : ℤ[X]) : Prop where
   digits : ∀ᶠ p : ℕ in atTop, IsBad h p → DigitProperties h (digitExponent h.natDegree) p
   density : ¬ Symmetry h → DensePrimes (IsBad h)

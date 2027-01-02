@@ -1,11 +1,11 @@
 import Intersective.PrimeClassError
 import Intersective.PrimeParseval
 
-/-! # Appendix B. The estimate (B.3)
+/-! # Appendix B. The estimate (9)
 
 Choose M = dr, where a/q is the reduced expression for b/(dr).
-Equation (B.2) bounds the first factor in Cauchy–Schwarz. The second
-moment of g_d contributes at most r·6^ω(d).
+The residue class estimate `residue_error_sq` bounds the first factor
+in Cauchy–Schwarz. The second moment of g_d contributes at most r·6^ω(d).
 -/
 noncomputable section
 open Filter Finset Real

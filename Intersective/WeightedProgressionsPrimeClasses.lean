@@ -2,12 +2,12 @@ import Intersective.WeightedProgressionsCoordinate
 import Intersective.PrimeProgression
 
 /-!
-# Section 9. The weighted pairs as a family in Lemma 5.4
+# Section 11. The weighted pairs as a family in Lemma 4.4
 
 At each prime s the parameter t gives the residue 1+t. The excluded
 parameters have weight zero. Both orders of every pair are included,
 so the weighted average of the first progression is the average over
-the two progressions in (9.1).
+the two progressions in (11.1).
 -/
 noncomputable section
 open Finset
@@ -62,8 +62,8 @@ outside the units. -/
 def unitPhase (a : ℤ) (q : ℕ) [NeZero q] (y : ZMod q) : ℂ :=
   if IsUnit y then phase a q (y - 1) else 0
 
-/-- The normalization φ(v)/φ(vq) from the complete sum in Section 9.
-The average here is exactly the independent average of Lemma 5.4. -/
+/-- The normalization φ(v)/φ(vq) from the complete sum in Section 11.
+The average here is exactly the independent average of Lemma 4.4. -/
 theorem T_as_average [NeZero q] (a : ℤ) (hv : Squarefree v) :
     T a q v = (v.totient:ℂ) / ((v*q).totient:ℂ) *
       (pairClasses v).average ((pairClasses v).factor (unitPhase a q)) := by

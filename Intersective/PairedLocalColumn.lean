@@ -3,7 +3,7 @@ import Intersective.ProgressionPairs
 import Intersective.PairCounts
 import Intersective.ProgressionDepth
 
-/-! # The local columns, Cases 1 and 4 -/
+/-! # The local columns at a root and on the pair curve -/
 
 noncomputable section
 open Polynomial Finset
@@ -49,7 +49,7 @@ theorem single_average (h : ℤ[X]) (r f a m : ℕ) :
   change (∑ _ : Unit, quasiT h r (p^f) a (p^m)) / (Fintype.card Unit : ℂ) = _
   simp
 
-/-- Case 1. We take the same progression twice, with the one index for it. -/
+/-- At a bad prime, take the same progression twice with a single index. -/
 def atRoot (z : ℤ_[p]) (j : ℕ) : Column := single (residue z j) j
 
 theorem atRoot_average (h : ℤ[X]) (z : ℤ_[p]) (j a m : ℕ) :
@@ -57,7 +57,7 @@ theorem atRoot_average (h : ℤ[X]) (z : ℤ_[p]) (j a m : ℕ) :
       completeSum (progression h z ((p : ℤ_[p])^j)) a m := by
   rw [atRoot, single_average, quasiT_residue h z (HasDepth.of_pow j)]
 
-/-- Case 4. The set Cₚ itself counts both orders. -/
+/-- For the curve h(X) + h(Y) = 0, the set Cₚ itself counts both orders. -/
 def onCurve (h : ℤ[X]) (p : ℕ) [Fact p.Prime]
     (hne : (pairSet (h.map (algebraMap ℤ (ZMod p)))).Nonempty) : Column :=
   ⟨↥(pairSet (h.map (algebraMap ℤ (ZMod p)))), inferInstance, hne.to_subtype,

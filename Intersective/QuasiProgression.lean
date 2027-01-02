@@ -1,7 +1,7 @@
 import Intersective.QuasiLocal
 import Intersective.QuasiReduction
 
-/-! # Section 6 and Section 7, Case 1. The progression at a p-adic root
+/-! # Sections 5 and 7. The progression at a p-adic root
 
 The local content is the minimum valuation over the support, so zero
 coefficients need no valuation convention. Both the ordinary and shifted
@@ -30,7 +30,7 @@ theorem progression_comp (h : ℤ[X]) (z v : ℤ_[p]) :
   rw [show φ (C z + X) = C z + C v * X by simp [φ]] at he
   exact he
 
-/-- Equation (pjexpansion), coefficient by coefficient. -/
+/-- Equation (5.1), coefficient by coefficient. -/
 theorem progression_coeff (h : ℤ[X]) (z : ℤ_[p]) (j i : ℕ) :
     (progression h z ((p : ℤ_[p])^j)).coeff i =
       aeval z (hasseDeriv i h) * (p : ℤ_[p])^(i*j) := by
@@ -160,7 +160,7 @@ theorem shifted_progression {A : ℝ} (hk : 2 ≤ h.natDegree) (hA : 0 ≤ A)
     rw [hG]
     exact completeSum_constant G a (hJ.trans (hmono.monotone (Nat.add_le_add_right hj' _)))
 
-/-- Section 6. The least cutoff is at most the exponent of the modulus. -/
+/-- Section 5. The least cutoff is at most the exponent of the modulus. -/
 theorem quasi_progression {A : ℝ} (hk : 2 ≤ h.natDegree) (hA : 0 ≤ A)
     (hCN : ChenNechaev h.natDegree A) {z a : ℤ_[p]} (hz : aeval z h = 0)
     (ha : IsUnit a) (m : ℕ) :
@@ -169,7 +169,7 @@ theorem quasi_progression {A : ℝ} (hk : 2 ≤ h.natDegree) (hA : 0 ≤ A)
       p ^ m ∣ h.leadingCoeff.natAbs * p ^ (h.natDegree * J) :=
   shifted_progression hk hA hCN hz ha 0 m
 
-/-- Section 7, Case 1. Shifting the local index preserves the same
+/-- The shift of the local index in (7.5) preserves the same
 Chen–Nechaev constant. -/
 theorem bad_progression {A : ℝ} (hk : 2 ≤ h.natDegree) (hA : 0 ≤ A)
     (hCN : ChenNechaev h.natDegree A) {z a : ℤ_[p]} (hz : aeval z h = 0)
@@ -181,8 +181,8 @@ theorem bad_progression {A : ℝ} (hk : 2 ≤ h.natDegree) (hA : 0 ≤ A)
 
 omit [Fact p.Prime] in
 open Real in
-/-- Section 7 uses the sharper π/2 constant, because the total radius
-budget over bad primes is 1/2. -/
+/-- For (7.6) we use the factor π/2 so that a sum of radii at most 1/2
+gives the angle bound π/4 in (7.8). -/
 theorem QuasiLocal.bad_angle {k A : ℝ} {m J : ℕ} {S : ℕ → ℂ}
     (H : QuasiLocal k A p m J S) {σ : ℝ} (hσ : 0 ≤ σ) (hu : σ ≤ 1/(4*k))
     (hsmall : quasiA k A * σ * log p * (p : ℝ)^(σ - 1/k) ≤ 1/2) :

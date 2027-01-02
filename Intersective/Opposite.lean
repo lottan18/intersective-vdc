@@ -1,7 +1,7 @@
 import Intersective.LocalSymmetry
 import Intersective.Jet
 
-/-! Appendix G(i). A good prime gives opposite digits. Conversely,
+/-! Lemma 6.1(ii) and (iv). A good prime gives opposite digits. Conversely,
 opposite digits lift to a pair of expansions witnessing symmetry. -/
 noncomputable section
 open Polynomial Finset
@@ -21,7 +21,7 @@ theorem identify_leading (hg : GoodReduction h p) {z u c : ℤ_[p]} {r : ℕ} {P
     (he.symm.trans hQ)
   exact ⟨a,ha,hc',hs,L,hL⟩
 
-/-- The strong version of the normalization in Section 7, retaining
+/-- The unit normalization in Lemma 6.1(ii), retaining
 the same roots, multiplicities, and opposite signs. -/
 theorem SymmetricAt.unit_pair (hg : GoodReduction h p) (hs : SymmetricAt h p) :
     ∃ z w a b U V : ℤ_[p], ∃ r s : ℕ, r ∈ Icc 1 h.natDegree ∧ s ∈ Icc 1 h.natDegree ∧

@@ -1,6 +1,6 @@
 import Intersective.PrimeCRTZero
 
-/-! # Section 10.1. Complete sums for shifted primes
+/-! # Section 11. Complete sums for shifted primes
 
 Definitions are in PrimeCRTDefs. See `Intersective.Shifted.exists_factors_principal_progressions`
 for the simultaneous product formulas for the two complete sums and the

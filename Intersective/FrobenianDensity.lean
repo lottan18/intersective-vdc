@@ -1,7 +1,7 @@
 import Intersective.DensityBand
 import ExternalPNT.ArithmeticProgressionChebyshevPNT
 
-/-! # Appendix G. From relative density to the number of primes in a band
+/-! # Appendix F. From relative density to the number of primes in a band
 
 The prime number theorem used here is the modulus-one case of the
 fixed-progression theorem from the squares archive. No density theorem
@@ -74,7 +74,7 @@ theorem band_card_eq_sub (B : ℕ → Prop) {y : ℝ} (hy : 0 ≤ y) :
     exact (mem_band.mp hp').2.1.not_ge ((Nat.le_floor_iff (by positivity)).mp hpy)
   rw [bandFromZero_eq_union B hy, card_union_of_disjoint hd, Nat.cast_add, add_sub_cancel_left]
 
-/-- The exact dyadic asymptotic in the last line of Appendix G. -/
+/-- A dyadic asymptotic implying the lower bound at the end of Appendix F. -/
 theorem PrimeDensity.band_asymptotic {B : ℕ → Prop} {d : ℝ} (h : PrimeDensity B d)
     (hd : 0 < d) :
     (fun y : ℝ => ((band B y).card : ℝ)) ~[atTop] (fun y => d * y / (2 * log y)) := by

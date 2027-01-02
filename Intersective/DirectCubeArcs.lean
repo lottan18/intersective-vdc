@@ -3,7 +3,7 @@ import Intersective.DirectCubeLocal
 import Intersective.DirectCubeWitness
 import Intersective.QuasiUpper
 
-/-! # Section 4. Major and minor arcs for the cubic dilations -/
+/-! # Section 3. Major and minor arcs for the cubic dilations -/
 noncomputable section
 open Finset Filter Real Polynomial
 namespace Intersective.DirectCube

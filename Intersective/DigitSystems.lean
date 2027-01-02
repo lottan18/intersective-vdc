@@ -1,6 +1,6 @@
 import Intersective.GeneralLower
 
-/-! Appendix G. Reduction from the root-coset description of the first
+/-! Appendix F. Reduction from the root-coset description of the first
 nonzero digits to a finite list of polynomial systems. -/
 open Polynomial Finset
 noncomputable section

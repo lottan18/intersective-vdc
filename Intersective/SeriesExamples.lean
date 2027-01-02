@@ -1,7 +1,7 @@
 import Intersective.SeriesConverse
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 
-/-! # Odd polynomials and the non-example in §8 -/
+/-! # Odd polynomials and the non-example in §6 -/
 
 open Polynomial
 noncomputable section
@@ -105,7 +105,7 @@ theorem cubic_not_series_strong (hp : p % 4 = 3) (hq : p ∣ Q) :
     ¬ SeriesStrongSymmetry (cubic Q) :=
   fun hs => cubic_bad_of_dvd hp hq (hs p)
 
-/-- The non-example h(X)=X²(3X+1) in §8. -/
+/-- The non-example h(X)=X²(3X+1) in §6. -/
 theorem cubic_three_example :
     Counting.IsIntersective (cubic 3) ∧ SeriesSymmetry (cubic 3) ∧
       ¬ SeriesStrongSymmetry (cubic 3) := by

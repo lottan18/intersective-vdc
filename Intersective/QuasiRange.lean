@@ -1,7 +1,7 @@
 import Intersective.QuasiGlobal
 import Intersective.QuasiLocal
 
-/-! Section 6. Choosing c₀ once, then taking N sufficiently large.
+/-! Section 5. Choosing c₀ once, then taking N sufficiently large.
 The conditions are uniform in the denominators q ≤ N. -/
 open Real Filter Finset
 noncomputable section

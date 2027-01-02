@@ -2,7 +2,7 @@ import Intersective.ProgressionPairs
 import Mathlib.Algebra.Polynomial.Roots
 
 /-!
-# The monomial estimate in (7.13)
+# The monomial estimate for the transition average
 
 Here Weil's estimate for a monomial follows from elementary orthogonality.
 Center the multiplicity of each power by subtracting one. Its squared norm

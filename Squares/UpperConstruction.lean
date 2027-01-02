@@ -3,7 +3,7 @@ import Squares.Mobius
 import Squares.UpperWitness
 import Squares.Dirichlet
 
-/-! # Section 4. The dilated Gaussian sums
+/-! # Section 3. The dilated Gaussian sums
 
 Adapted from the Fan–Lott archive. Here the completion at each
 denominator is any point of the sector provided by the product bound. -/

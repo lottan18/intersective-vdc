@@ -1,7 +1,7 @@
 import Intersective.SymmetryDefs
 import Mathlib.Algebra.Polynomial.HasseDeriv
 
-/-! # Appendix G. The algebraic equation for a pair of roots
+/-! # Appendix F. The algebraic equation for a pair of roots
 
 The coefficient hᵣ(z) is the value of the rth Hasse derivative at z.
 -/

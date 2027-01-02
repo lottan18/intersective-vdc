@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 Adapted from the author’s Lean proof of Corollary 1.2 of Fan, Lott,
 Magyar, Matolcsi and Ruzsa, *On the van der Corput property for cubes*
-(arXiv:2611.05267v2). Appendix D here uses period 2N. The endpoint 2N reduces to zero, outside [1,N].
+(arXiv:2611.05267v2). Appendix C here uses period 2N. The endpoint 2N reduces to zero, outside [1,N].
 -/
 
 open scoped BigOperators ComplexConjugate
@@ -17,7 +17,7 @@ namespace Intersective
 variable {L : ℕ} [NeZero L]
 
 /-- The unnormalized Fourier sum of a finite set, with the positive sign
-used in equation (33) of the paper. -/
+used here for the Parseval identity in Appendix C. -/
 noncomputable def indicatorSum (A : Finset ℕ) (j : ZMod L) : ℂ :=
   ∑ a ∈ A, ZMod.stdAddChar (j * (a : ZMod L))
 
@@ -67,7 +67,7 @@ private theorem sample_character (m : ℕ) (j : ZMod L) :
     ring
   rw [he, Complex.exp_ofReal_mul_I_re]
 
-/-- Appendix D, finite Parseval identity for an arbitrary finite list of frequencies in a set
+/-- Appendix C, finite Parseval identity for an arbitrary finite list of frequencies in a set
 avoided by the differences. The range and the period make modular and
 integer equality agree for every difference tested here. -/
 theorem weighted_fourier_identity {ι : Type*} (N : ℕ) [NeZero N] (A : Finset ℕ)

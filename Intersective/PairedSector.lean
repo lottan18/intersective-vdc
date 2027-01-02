@@ -1,7 +1,7 @@
 import Intersective.PairedError
 import Intersective.SectorProduct
 
-/-! # Lemma 7.2. Only bad primes contribute to the argument
+/-! # Section 7. Only bad primes contribute to the argument
 
 The factor z is always computed with the same truncation index K.
 The local positivity and disk estimates may use a smaller J.
@@ -19,7 +19,7 @@ private theorem radius {k A σ : ℝ} {p : ℕ} {B : Finset ℕ}
   exact single_le_sum (f := fun p : ℕ => log p * (p:ℝ)^(σ - 1/k))
     (fun p _ => mul_nonneg (log_natCast_nonneg p) (by positivity)) hb
 
-/-- Sum the exact angle estimates of (7.15), including the factor π/2. -/
+/-- Sum the angle estimates as in (7.6)–(7.8), keeping the factor π/2 explicit. -/
 theorem sector {q : ℕ} (Z : q.primeFactors → ℂ) {B : Finset ℕ}
     {k A σ : ℝ} (hA : 0 ≤ A) (hs : 0 ≤ σ)
     (hsmall : A * σ * badSum B k σ ≤ 1/2)

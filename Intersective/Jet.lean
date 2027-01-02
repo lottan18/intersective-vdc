@@ -2,7 +2,7 @@ import Intersective.DigitSystems
 import Intersective.ReductionDefs
 import Mathlib.Algebra.Polynomial.Taylor
 
-/-! # Appendix G. Reduction of a Taylor expansion modulo p -/
+/-! # Appendix F. Reduction of a Taylor expansion modulo p -/
 
 open Polynomial
 namespace Intersective

@@ -38,7 +38,7 @@ example (h : ∀ (m : ℕ) [NeZero m] (χ : DirichletCharacter ℂ m),
         (N:ℝ)^(-(1/7:ℝ)+ε)) ∧
     (∀ᶠ N : ℕ in atTop, (D {z | ∃ p : ℕ, p.Prime ∧ z = (p : ℤ)-1} N : ℝ) ≤
         (N:ℝ)^(6/7+ε)) :=
-  ⟨Paper.theorem_5 h ε he, Paper.corollary_1_2_iv h ε he⟩
+  ⟨Paper.theorem_4 h ε he, Paper.corollary_1_3_iv h ε he⟩
 
 /- Test the symmetry criterion with both paths and the frequency set expanded. -/
 example (h : ℤ[X]) (hk : 0 < h.natDegree) :
@@ -51,7 +51,7 @@ example (h : ℤ[X]) (hk : 0 < h.natDegree) :
         aeval f h = -aeval g h ∧ aeval f h ≠ 0 :=
   strong_vdc_characterization hk
 
-/- The non-examples in the introduction and §8. -/
+/- The non-examples in the introduction and §6. -/
 example : ¬ SeriesSymmetry (X^2 : ℤ[X]) := Examples.square_no_symmetry X
 
 example :
@@ -73,7 +73,21 @@ example (h : ℤ[X]) (hd : h.natDegree = 3)
     (hi : ∀ q : ℕ, 0 < q → ∃ n : ℤ, (q : ℤ) ∣ h.eval n) :
     ∃ c : ℝ, 0 < c ∧ ∃ A : ℝ, 0 < A ∧ ∀ᶠ N : ℕ in atTop,
       delta (values h) N ≤ A * (N:ℝ)^(-c) :=
-  Paper.theorem_4 hd hi
+  Paper.corollary_1_1 hd hi
+
+/- Corollary 1.2 has the same exponent as Theorem 2. -/
+example (h : ℤ[X]) (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h)
+    (hs : (h.map (Int.castRingHom ℂ)).Separable) :
+    ∃ A : ℝ, 0 < A ∧ ∀ᶠ N : ℕ in atTop,
+      delta (values h) N ≤ A * (N:ℝ)^(-(1 / (32 * (h.natDegree:ℝ)^4))) :=
+  Paper.corollary_1_2 hk hi hs
+
+/- Corollary 1.3(i)–(iii) is independent of the GRH argument in part (iv). -/
+example (h : ℤ[X]) (hk : 2 ≤ h.natDegree) (hi : Counting.IsIntersective h) :
+    (SeriesSymmetry h → ∃ c : ℝ, 0 < c ∧ DiffBound h c) ∧
+    (SeriesStrongSymmetry h → DiffBound h (1 / (32 * (h.natDegree:ℝ)^4))) ∧
+    (h.natDegree = 3 → ∃ c : ℝ, 0 < c ∧ DiffBound h c) :=
+  Paper.corollary_1_3 hk hi
 
 example (a : ℕ) : Shifted.C 3 a 3 = 1 :=
   (Shifted.C_prime Nat.prime_three le_rfl a).trans (Shifted.S1_three _)
@@ -127,11 +141,11 @@ example (N : ℕ) (θ : ℝ) :
       ∃ (a : ℤ) (q : ℕ), 0 < q ∧ a.natAbs.Coprime q ∧
         (q:ℝ) * (1 + H * |θ - a/(q:ℝ)|) ≤ (H ^ (1/7 : ℝ)) ^ 2 := Iff.rfl
 
-/- Both the range of N and the frequency set in Theorem 6 are explicit. -/
+/- Both the range of N and the frequency set in Theorem 5 are explicit. -/
 example : ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N →
     c / (Real.sqrt N * Real.log (2 * N : ℝ)) ≤
       delta {z | ∃ p : ℕ, p.Prime ∧ z = (p:ℤ)-1} N :=
-  Paper.theorem_6
+  Paper.theorem_5
 
 example (N : ℕ) (hN : 1 ≤ N) :
     (1:ℝ) / 128 / (Real.sqrt N * Real.log (2 * N : ℝ)) ≤

@@ -1,6 +1,6 @@
 import Intersective.PrimeMinorRange
 
-/-! # Section 10.1. The minor arcs
+/-! # Section 11. The minor arcs
 
 The main terms are bounded separately for the approximations to dθ.
 Their sum costs H/V up to subpower factors. The residue class errors cost

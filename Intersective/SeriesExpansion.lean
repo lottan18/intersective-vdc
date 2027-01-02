@@ -2,7 +2,7 @@ import Intersective.LocalSymmetry
 import Mathlib.RingTheory.PowerSeries.Order
 
 /-!
-# The power series condition (1.2) and its first terms (7.2)
+# The power series condition (1.2) and the leading terms in Lemma 6.1
 
 Write each path as z + t^m U(t), with U(0) nonzero.  The first nonzero
 coefficient of the composite at this root of multiplicity k is hₖ(z)U(0)^k
@@ -14,7 +14,7 @@ noncomputable section
 open Polynomial
 namespace Intersective
 
-/-- The two paths in (1.2), also used over the residue field in Appendix E. -/
+/-- The two paths in (1.2), also used over the residue field in Appendix D. -/
 def OppositeSeries {R : Type*} [CommRing R] (h : ℤ[X]) (f g : PowerSeries R) : Prop :=
   aeval (PowerSeries.constantCoeff f) h = 0 ∧ aeval (PowerSeries.constantCoeff g) h = 0 ∧
   aeval f h = -aeval g h ∧ aeval f h ≠ 0
@@ -142,7 +142,7 @@ end SeriesExpansion
 open SeriesExpansion
 variable {p : ℕ} [Fact p.Prime] {h : ℤ[X]}
 
-/-- Comparing the first terms of (1.2) yields the two expansions of (7.2). -/
+/-- Comparing first terms in (1.2) gives the last assertion of Lemma 6.1. -/
 theorem SeriesSymmetricAt.toSymmetricAt (hs : SeriesSymmetricAt h p) : SymmetricAt h p := by
   obtain ⟨f,g,hf,hg,he,hn⟩ := hs
   have hn' : aeval g h ≠ 0 := fun h0 => hn (by rw [he,h0,neg_zero])

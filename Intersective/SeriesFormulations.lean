@@ -5,9 +5,9 @@ import Intersective.GaloisDensity
 /-!
 # Symmetry and the fixed-triple criterion
 
-Apply the polynomial of Appendix G over the fixed field of each
+Apply the auxiliary polynomial over the fixed field of each
 automorphism of the algebraic closure. Surjectivity of restriction
-then reduces the first formulation to a statement about permutations
+then reduces the fixed-triple criterion to a statement about permutations
 of the roots of a single polynomial. Dedekind and Chebotarev give the
 two implications between this and the local condition.
 -/
@@ -76,7 +76,7 @@ theorem every_permutation_of_eventually {f : ℤ[X]} (hf : f.Monic) (hd : f.disc
   have hdens := (Polynomial.hasNaturalDensity_modRootPrimeSet hf hd).compl
   exact (hdens.infinite ((hpos.trans_le hl).trans_eq heq).ne') hfin
 
-/-- Proposition G.1 combined with Dedekind and Chebotarev. -/
+/-- Combine the polynomial criterion with Dedekind and Chebotarev. -/
 theorem symmetry_iff_permutations {h f : ℤ[X]} (hf : f.Monic) (hd : f.discr ≠ 0)
     (he : ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime], SymmetricAt h p ↔ HasRootMod f p) :
     Symmetry h ↔ EveryPermutationFixes f := by
@@ -91,8 +91,7 @@ theorem symmetry_iff_permutations {h f : ℤ[X]} (hf : f.Monic) (hd : f.discr �
     obtain ⟨σ,hσ⟩ := exists_derangement hs hf hd he
     exact hσ (hfix σ)
 
-/-- Formulation 1 is equivalent to the matching leading terms in
-Formulation 3. -/
+/-- The fixed-triple criterion is equivalent to matching the leading terms. -/
 theorem fixed_triples_iff_symmetry {h : ℤ[X]} (hn : h ≠ 0) :
     FixedTriples h ↔ Symmetry h := by
   obtain ⟨f,hf,hsep,he⟩ := polynomial_exists h
@@ -106,7 +105,8 @@ theorem fixed_triples_iff_symmetry {h : ℤ[X]} (hn : h ≠ 0) :
 
 end Galois
 
-/-- Section 2, in the order in which the formulations appear. -/
+/-- Global equivalences including the fixed-triple criterion of the October 14 draft.
+For the local equivalences in Lemma 6.1, see GoodPrime.lean. -/
 theorem four_formulations {h : ℤ[X]} (hn : h ≠ 0) :
     List.TFAE [Galois.FixedTriples h, OppositeValues h, Symmetry h, SeriesSymmetry h] := by
   tfae_have 1 ↔ 3 := Galois.fixed_triples_iff_symmetry hn

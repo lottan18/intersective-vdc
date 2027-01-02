@@ -5,7 +5,7 @@ import Squares.UpperConstruction
 
 The complete average from the bilateral Gaussian construction agrees
 with the normalized sum on the progressions through zero. We use the
-exact product for q ≤ V and the Section 6 error bound for q ≤ H.
+exact product for q ≤ V and the Section 5 error bound for q ≤ H.
 -/
 noncomputable section
 open Real Polynomial Filter Finset

@@ -2,13 +2,13 @@ import Intersective.DirectCubeStep
 import Intersective.LocalSymmetry
 
 /-!
-# Section 4. Bounds for the cubic sums before stabilization
+# Section 3. Bounds for the cubic sums before stabilization
 
 At the last nonconstant index n, write m = 3n + r. The case r = 1 uses
 the monomial estimate. For r = 2 or 3 the previous descent suffices,
 with the trivial bound at the exceptional prime 3. We keep both the sharp
 estimate needed for positivity and the degree-three bound used to truncate
-the product in Section 5.
+the product in Section 4.
 -/
 noncomputable section
 open Polynomial Finset Real
@@ -93,7 +93,7 @@ private theorem last_degree (ha : IsUnit (a : ℤ_[p])) (hm : 3*n < m) (hu : m �
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hp1 (by linarith))
       (by norm_num)
 
-/-- Use the exact content p^(3j) in the local bound of Section 6. -/
+/-- Use the exact content p^(3j) in the local bound of Section 5. -/
 theorem control (ha : IsUnit (a : ℤ_[p])) (hm : 3*n < m) (hu : m ≤ 3*n+3) :
     QuasiLocal 3 3 p m (n+1) (S p a m) := by
   refine ⟨by norm_num, by norm_num, hp.out, ?_, fun i hi => stable (by omega)⟩

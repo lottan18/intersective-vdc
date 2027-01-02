@@ -1,11 +1,11 @@
 import Intersective.WeightedProgressionsPrimeClasses
 
 /-!
-# Section 9. The factor φ(v)/φ(vq)
+# Section 11. The factor φ(v)/φ(vq)
 
 For fixed v this ratio is multiplicative in q, including the case
 where v and q have a common factor. This lets us keep the original
-normalization when applying Lemma 5.4.
+normalization when applying Lemma 4.4.
 -/
 noncomputable section
 open Finset
@@ -64,7 +64,7 @@ private theorem unitPhase_product (he : q = ∏ j, Q j)
   simp only [unitPhase,prod_ite_zero,mem_univ,forall_const,h,hφ]
 
 /-- The original normalization splits part by part. The remaining
-unnormalized averages factor by Lemma 5.4 with each phase extended by
+unnormalized averages factor by Lemma 4.4 with each phase extended by
 zero outside the units. -/
 theorem T_multiplicative (hv : Squarefree v) (he : q = ∏ j, Q j)
     (hc : Pairwise (fun i j => (Q i).Coprime (Q j)))

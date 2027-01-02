@@ -1,6 +1,6 @@
 import Intersective.Jet
 
-/-! # Appendix G. The first nonzero digits form a union of cosets
+/-! # Appendix F. The first nonzero digits form a union of cosets
 
 A good reduction hypothesis supplies the lifted root and its local
 expansion. For the reverse inclusion an integer chosen modulo p² already

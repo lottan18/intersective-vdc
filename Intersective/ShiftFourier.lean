@@ -3,7 +3,7 @@ import Intersective.ShiftKernel
 
 /-! # Sampling the positive frequencies of a witness
 
-The reproducing kernel identity in §10.2 and a separated-point estimate
+The reproducing kernel identity in §12 and a separated-point estimate
 can be used in a single integral. Apply the kernel bound before integrating
 against the nonnegative witness. This gives the required sampling estimate
 without a separate appeal to the general L¹ large sieve.

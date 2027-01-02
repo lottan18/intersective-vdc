@@ -1,6 +1,6 @@
 import Intersective.QuasiCRTDefs
 
-/-! # Section 6. Compatible progressions through the roots
+/-! # Section 5. Compatible progressions through the roots
 
 The roots chosen in the p-adic rings determine both the residue classes
 of the progressions and the centers of the local complete sums.
