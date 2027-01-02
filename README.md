@@ -4,7 +4,7 @@
 
 | Manuscript | Pages | Files |
 | :--- | ---: | :--- |
-| **Current draft** | 63 | [PDF](paper/Intersective_Polynomials.pdf) · [PDF history](https://github.com/lottan18/intersective-vdc/commits/main/paper/Intersective_Polynomials.pdf) |
+| **Current draft** | 63 | [PDF](paper/Intersective_Polynomials.pdf) |
 | **October 14 draft** (AI generated) | 19 | [PDF](archive/2026-10-14/Polynomial_VdC_Power_Quasipolynomial_Dichotomy.pdf) |
 
 ## Main results
